@@ -1,0 +1,3229 @@
+{
+  "states": [],
+  "districts": [
+    {
+      "name": "Kashmir-Valley-1",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.0,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 36
+    },
+    {
+      "name": "Kashmir-Valley-2",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.0,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 36
+    },
+    {
+      "name": "Kashmir-Valley-3",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.0,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 36
+    },
+    {
+      "name": "Kashmir-Valley-4",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.0,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 36
+    },
+    {
+      "name": "Kashmir-Valley-5",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.0,
+      "security": 5,
+      "constituencies": 4,
+      "latency": 36
+    },
+    {
+      "name": "Jammu & Kashmir-D6",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.62,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 31
+    },
+    {
+      "name": "Jammu & Kashmir-D7",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.84,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 34
+    },
+    {
+      "name": "Jammu & Kashmir-D8",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.1,
+      "security": 5,
+      "constituencies": 4,
+      "latency": 37
+    },
+    {
+      "name": "Jammu & Kashmir-D9",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.78,
+      "security": 5,
+      "constituencies": 4,
+      "latency": 33
+    },
+    {
+      "name": "Jammu & Kashmir-D10",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.14,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 37
+    },
+    {
+      "name": "Jammu & Kashmir-D11",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.98,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 35
+    },
+    {
+      "name": "Jammu & Kashmir-D12",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.69,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 32
+    },
+    {
+      "name": "Jammu & Kashmir-D13",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.7,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 32
+    },
+    {
+      "name": "Jammu & Kashmir-D14",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.2,
+      "security": 5,
+      "constituencies": 6,
+      "latency": 38
+    },
+    {
+      "name": "Jammu & Kashmir-D15",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.88,
+      "security": 5,
+      "constituencies": 5,
+      "latency": 34
+    },
+    {
+      "name": "Jammu & Kashmir-D16",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.78,
+      "security": 5,
+      "constituencies": 4,
+      "latency": 33
+    },
+    {
+      "name": "Jammu & Kashmir-D17",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.19,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 38
+    },
+    {
+      "name": "Jammu & Kashmir-D18",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.05,
+      "security": 5,
+      "constituencies": 6,
+      "latency": 36
+    },
+    {
+      "name": "Jammu & Kashmir-D19",
+      "state": "Jammu & Kashmir",
+      "terrain": 3.0,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 36
+    },
+    {
+      "name": "Jammu & Kashmir-D20",
+      "state": "Jammu & Kashmir",
+      "terrain": 2.99,
+      "security": 5,
+      "constituencies": 3,
+      "latency": 35
+    },
+    {
+      "name": "Chhattisgarh-D1",
+      "state": "Chhattisgarh",
+      "terrain": 1.59,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 19
+    },
+    {
+      "name": "Chhattisgarh-D2",
+      "state": "Chhattisgarh",
+      "terrain": 1.65,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 19
+    },
+    {
+      "name": "Chhattisgarh-D3",
+      "state": "Chhattisgarh",
+      "terrain": 2.04,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 24
+    },
+    {
+      "name": "Chhattisgarh-D4",
+      "state": "Chhattisgarh",
+      "terrain": 1.72,
+      "security": 5,
+      "constituencies": 5,
+      "latency": 20
+    },
+    {
+      "name": "Chhattisgarh-D5",
+      "state": "Chhattisgarh",
+      "terrain": 1.84,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 22
+    },
+    {
+      "name": "Chhattisgarh-D6",
+      "state": "Chhattisgarh",
+      "terrain": 1.43,
+      "security": 5,
+      "constituencies": 4,
+      "latency": 17
+    },
+    {
+      "name": "Chhattisgarh-D7",
+      "state": "Chhattisgarh",
+      "terrain": 1.92,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 23
+    },
+    {
+      "name": "Chhattisgarh-D8",
+      "state": "Chhattisgarh",
+      "terrain": 1.5,
+      "security": 5,
+      "constituencies": 5,
+      "latency": 18
+    },
+    {
+      "name": "Chhattisgarh-D9",
+      "state": "Chhattisgarh",
+      "terrain": 1.61,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 19
+    },
+    {
+      "name": "Bastar-Cluster-10",
+      "state": "Chhattisgarh",
+      "terrain": 2.0,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 24
+    },
+    {
+      "name": "Bastar-Cluster-11",
+      "state": "Chhattisgarh",
+      "terrain": 2.0,
+      "security": 5,
+      "constituencies": 5,
+      "latency": 24
+    },
+    {
+      "name": "Bastar-Cluster-12",
+      "state": "Chhattisgarh",
+      "terrain": 2.0,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 24
+    },
+    {
+      "name": "Bastar-Cluster-13",
+      "state": "Chhattisgarh",
+      "terrain": 2.0,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 24
+    },
+    {
+      "name": "Bastar-Cluster-14",
+      "state": "Chhattisgarh",
+      "terrain": 2.0,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 24
+    },
+    {
+      "name": "Chhattisgarh-D15",
+      "state": "Chhattisgarh",
+      "terrain": 1.96,
+      "security": 5,
+      "constituencies": 5,
+      "latency": 23
+    },
+    {
+      "name": "Chhattisgarh-D16",
+      "state": "Chhattisgarh",
+      "terrain": 1.8,
+      "security": 5,
+      "constituencies": 6,
+      "latency": 21
+    },
+    {
+      "name": "Chhattisgarh-D17",
+      "state": "Chhattisgarh",
+      "terrain": 2.03,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 24
+    },
+    {
+      "name": "Chhattisgarh-D18",
+      "state": "Chhattisgarh",
+      "terrain": 2.06,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 24
+    },
+    {
+      "name": "Chhattisgarh-D19",
+      "state": "Chhattisgarh",
+      "terrain": 1.52,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 18
+    },
+    {
+      "name": "Chhattisgarh-D20",
+      "state": "Chhattisgarh",
+      "terrain": 1.81,
+      "security": 5,
+      "constituencies": 3,
+      "latency": 21
+    },
+    {
+      "name": "Chhattisgarh-D21",
+      "state": "Chhattisgarh",
+      "terrain": 1.57,
+      "security": 5,
+      "constituencies": 5,
+      "latency": 18
+    },
+    {
+      "name": "Chhattisgarh-D22",
+      "state": "Chhattisgarh",
+      "terrain": 1.57,
+      "security": 5,
+      "constituencies": 6,
+      "latency": 18
+    },
+    {
+      "name": "Chhattisgarh-D23",
+      "state": "Chhattisgarh",
+      "terrain": 1.6,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 19
+    },
+    {
+      "name": "Chhattisgarh-D24",
+      "state": "Chhattisgarh",
+      "terrain": 1.91,
+      "security": 5,
+      "constituencies": 6,
+      "latency": 22
+    },
+    {
+      "name": "Chhattisgarh-D25",
+      "state": "Chhattisgarh",
+      "terrain": 1.63,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 19
+    },
+    {
+      "name": "Chhattisgarh-D26",
+      "state": "Chhattisgarh",
+      "terrain": 1.4,
+      "security": 5,
+      "constituencies": 6,
+      "latency": 16
+    },
+    {
+      "name": "Chhattisgarh-D27",
+      "state": "Chhattisgarh",
+      "terrain": 1.64,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 19
+    },
+    {
+      "name": "Uttar Pradesh-D1",
+      "state": "Uttar Pradesh",
+      "terrain": 0.86,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 10
+    },
+    {
+      "name": "Uttar Pradesh-D2",
+      "state": "Uttar Pradesh",
+      "terrain": 1.08,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D3",
+      "state": "Uttar Pradesh",
+      "terrain": 1.4,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D4",
+      "state": "Uttar Pradesh",
+      "terrain": 1.22,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D5",
+      "state": "Uttar Pradesh",
+      "terrain": 1.27,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 15
+    },
+    {
+      "name": "Uttar Pradesh-D6",
+      "state": "Uttar Pradesh",
+      "terrain": 0.94,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 11
+    },
+    {
+      "name": "Uttar Pradesh-D7",
+      "state": "Uttar Pradesh",
+      "terrain": 1.22,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D8",
+      "state": "Uttar Pradesh",
+      "terrain": 0.82,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 9
+    },
+    {
+      "name": "Uttar Pradesh-D9",
+      "state": "Uttar Pradesh",
+      "terrain": 1.02,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D10",
+      "state": "Uttar Pradesh",
+      "terrain": 0.82,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 9
+    },
+    {
+      "name": "Uttar Pradesh-D11",
+      "state": "Uttar Pradesh",
+      "terrain": 1.4,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D12",
+      "state": "Uttar Pradesh",
+      "terrain": 1.19,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D13",
+      "state": "Uttar Pradesh",
+      "terrain": 1.36,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D14",
+      "state": "Uttar Pradesh",
+      "terrain": 0.81,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 9
+    },
+    {
+      "name": "Uttar Pradesh-D15",
+      "state": "Uttar Pradesh",
+      "terrain": 1.11,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D16",
+      "state": "Uttar Pradesh",
+      "terrain": 0.99,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 11
+    },
+    {
+      "name": "Uttar Pradesh-D17",
+      "state": "Uttar Pradesh",
+      "terrain": 1.02,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D18",
+      "state": "Uttar Pradesh",
+      "terrain": 1.42,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 17
+    },
+    {
+      "name": "Uttar Pradesh-D19",
+      "state": "Uttar Pradesh",
+      "terrain": 1.31,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 15
+    },
+    {
+      "name": "Uttar Pradesh-D20",
+      "state": "Uttar Pradesh",
+      "terrain": 1.11,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D21",
+      "state": "Uttar Pradesh",
+      "terrain": 0.97,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 11
+    },
+    {
+      "name": "Uttar Pradesh-D22",
+      "state": "Uttar Pradesh",
+      "terrain": 0.81,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 9
+    },
+    {
+      "name": "Uttar Pradesh-D23",
+      "state": "Uttar Pradesh",
+      "terrain": 1.1,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D24",
+      "state": "Uttar Pradesh",
+      "terrain": 1.29,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 15
+    },
+    {
+      "name": "Uttar Pradesh-D25",
+      "state": "Uttar Pradesh",
+      "terrain": 1.15,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D26",
+      "state": "Uttar Pradesh",
+      "terrain": 0.85,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 10
+    },
+    {
+      "name": "Uttar Pradesh-D27",
+      "state": "Uttar Pradesh",
+      "terrain": 0.81,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 9
+    },
+    {
+      "name": "Uttar Pradesh-D28",
+      "state": "Uttar Pradesh",
+      "terrain": 1.23,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D29",
+      "state": "Uttar Pradesh",
+      "terrain": 1.34,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D30",
+      "state": "Uttar Pradesh",
+      "terrain": 1.41,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D31",
+      "state": "Uttar Pradesh",
+      "terrain": 1.01,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D32",
+      "state": "Uttar Pradesh",
+      "terrain": 0.9,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 10
+    },
+    {
+      "name": "Uttar Pradesh-D33",
+      "state": "Uttar Pradesh",
+      "terrain": 1.16,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D34",
+      "state": "Uttar Pradesh",
+      "terrain": 1.1,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D35",
+      "state": "Uttar Pradesh",
+      "terrain": 1.05,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D36",
+      "state": "Uttar Pradesh",
+      "terrain": 0.87,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 10
+    },
+    {
+      "name": "Uttar Pradesh-D37",
+      "state": "Uttar Pradesh",
+      "terrain": 1.18,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D38",
+      "state": "Uttar Pradesh",
+      "terrain": 1.01,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D39",
+      "state": "Uttar Pradesh",
+      "terrain": 1.44,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 17
+    },
+    {
+      "name": "Uttar Pradesh-D40",
+      "state": "Uttar Pradesh",
+      "terrain": 1.15,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D41",
+      "state": "Uttar Pradesh",
+      "terrain": 1.12,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D42",
+      "state": "Uttar Pradesh",
+      "terrain": 1.36,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D43",
+      "state": "Uttar Pradesh",
+      "terrain": 1.45,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 17
+    },
+    {
+      "name": "Uttar Pradesh-D44",
+      "state": "Uttar Pradesh",
+      "terrain": 0.88,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 10
+    },
+    {
+      "name": "Uttar Pradesh-D45",
+      "state": "Uttar Pradesh",
+      "terrain": 1.09,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D46",
+      "state": "Uttar Pradesh",
+      "terrain": 0.92,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 11
+    },
+    {
+      "name": "Uttar Pradesh-D47",
+      "state": "Uttar Pradesh",
+      "terrain": 1.08,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D48",
+      "state": "Uttar Pradesh",
+      "terrain": 1.39,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D49",
+      "state": "Uttar Pradesh",
+      "terrain": 1.24,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D50",
+      "state": "Uttar Pradesh",
+      "terrain": 1.22,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D51",
+      "state": "Uttar Pradesh",
+      "terrain": 1.21,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D52",
+      "state": "Uttar Pradesh",
+      "terrain": 1.15,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D53",
+      "state": "Uttar Pradesh",
+      "terrain": 1.42,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 17
+    },
+    {
+      "name": "Uttar Pradesh-D54",
+      "state": "Uttar Pradesh",
+      "terrain": 1.07,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D55",
+      "state": "Uttar Pradesh",
+      "terrain": 1.11,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D56",
+      "state": "Uttar Pradesh",
+      "terrain": 1.08,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D57",
+      "state": "Uttar Pradesh",
+      "terrain": 1.16,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D58",
+      "state": "Uttar Pradesh",
+      "terrain": 0.97,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 11
+    },
+    {
+      "name": "Uttar Pradesh-D59",
+      "state": "Uttar Pradesh",
+      "terrain": 1.36,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D60",
+      "state": "Uttar Pradesh",
+      "terrain": 1.32,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 15
+    },
+    {
+      "name": "Uttar Pradesh-D61",
+      "state": "Uttar Pradesh",
+      "terrain": 1.08,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D62",
+      "state": "Uttar Pradesh",
+      "terrain": 0.82,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 9
+    },
+    {
+      "name": "Uttar Pradesh-D63",
+      "state": "Uttar Pradesh",
+      "terrain": 1.48,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 17
+    },
+    {
+      "name": "Uttar Pradesh-D64",
+      "state": "Uttar Pradesh",
+      "terrain": 1.39,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D65",
+      "state": "Uttar Pradesh",
+      "terrain": 1.04,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D66",
+      "state": "Uttar Pradesh",
+      "terrain": 0.84,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 10
+    },
+    {
+      "name": "Uttar Pradesh-D67",
+      "state": "Uttar Pradesh",
+      "terrain": 0.82,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 9
+    },
+    {
+      "name": "Uttar Pradesh-D68",
+      "state": "Uttar Pradesh",
+      "terrain": 1.14,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 13
+    },
+    {
+      "name": "Uttar Pradesh-D69",
+      "state": "Uttar Pradesh",
+      "terrain": 1.24,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 14
+    },
+    {
+      "name": "Uttar Pradesh-D70",
+      "state": "Uttar Pradesh",
+      "terrain": 1.38,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 16
+    },
+    {
+      "name": "Uttar Pradesh-D71",
+      "state": "Uttar Pradesh",
+      "terrain": 0.88,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 10
+    },
+    {
+      "name": "Uttar Pradesh-D72",
+      "state": "Uttar Pradesh",
+      "terrain": 0.91,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 10
+    },
+    {
+      "name": "Uttar Pradesh-D73",
+      "state": "Uttar Pradesh",
+      "terrain": 1.08,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 12
+    },
+    {
+      "name": "Uttar Pradesh-D74",
+      "state": "Uttar Pradesh",
+      "terrain": 1.43,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 17
+    },
+    {
+      "name": "Uttar Pradesh-D75",
+      "state": "Uttar Pradesh",
+      "terrain": 1.4,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 16
+    },
+    {
+      "name": "Kerala-D1",
+      "state": "Kerala",
+      "terrain": 1.19,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 14
+    },
+    {
+      "name": "Kerala-D2",
+      "state": "Kerala",
+      "terrain": 1.79,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 21
+    },
+    {
+      "name": "Kerala-D3",
+      "state": "Kerala",
+      "terrain": 1.62,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 19
+    },
+    {
+      "name": "Kerala-D4",
+      "state": "Kerala",
+      "terrain": 1.8,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 21
+    },
+    {
+      "name": "Kerala-D5",
+      "state": "Kerala",
+      "terrain": 1.43,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 17
+    },
+    {
+      "name": "Kerala-D6",
+      "state": "Kerala",
+      "terrain": 1.47,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 17
+    },
+    {
+      "name": "Kerala-D7",
+      "state": "Kerala",
+      "terrain": 1.39,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 16
+    },
+    {
+      "name": "Kerala-D8",
+      "state": "Kerala",
+      "terrain": 1.64,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 19
+    },
+    {
+      "name": "Kerala-D9",
+      "state": "Kerala",
+      "terrain": 1.62,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 19
+    },
+    {
+      "name": "Kerala-D10",
+      "state": "Kerala",
+      "terrain": 1.4,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 16
+    },
+    {
+      "name": "Kerala-D11",
+      "state": "Kerala",
+      "terrain": 1.1,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Kerala-D12",
+      "state": "Kerala",
+      "terrain": 1.11,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 13
+    },
+    {
+      "name": "Kerala-D13",
+      "state": "Kerala",
+      "terrain": 1.35,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 16
+    },
+    {
+      "name": "Kerala-D14",
+      "state": "Kerala",
+      "terrain": 1.37,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 16
+    },
+    {
+      "name": "Maharashtra-D1",
+      "state": "Maharashtra",
+      "terrain": 1.19,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 14
+    },
+    {
+      "name": "Maharashtra-D2",
+      "state": "Maharashtra",
+      "terrain": 1.19,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 14
+    },
+    {
+      "name": "Maharashtra-D3",
+      "state": "Maharashtra",
+      "terrain": 1.49,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 17
+    },
+    {
+      "name": "Maharashtra-D4",
+      "state": "Maharashtra",
+      "terrain": 1.53,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 18
+    },
+    {
+      "name": "Maharashtra-D5",
+      "state": "Maharashtra",
+      "terrain": 1.03,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 12
+    },
+    {
+      "name": "Maharashtra-D6",
+      "state": "Maharashtra",
+      "terrain": 1.03,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 12
+    },
+    {
+      "name": "Maharashtra-D7",
+      "state": "Maharashtra",
+      "terrain": 1.06,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 12
+    },
+    {
+      "name": "Maharashtra-D8",
+      "state": "Maharashtra",
+      "terrain": 1.66,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 19
+    },
+    {
+      "name": "Maharashtra-D9",
+      "state": "Maharashtra",
+      "terrain": 1.2,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 14
+    },
+    {
+      "name": "Maharashtra-D10",
+      "state": "Maharashtra",
+      "terrain": 1.58,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 18
+    },
+    {
+      "name": "Maharashtra-D11",
+      "state": "Maharashtra",
+      "terrain": 1.14,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 13
+    },
+    {
+      "name": "Maharashtra-D12",
+      "state": "Maharashtra",
+      "terrain": 1.22,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 14
+    },
+    {
+      "name": "Maharashtra-D13",
+      "state": "Maharashtra",
+      "terrain": 1.28,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 15
+    },
+    {
+      "name": "Maharashtra-D14",
+      "state": "Maharashtra",
+      "terrain": 1.08,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 12
+    },
+    {
+      "name": "Maharashtra-D15",
+      "state": "Maharashtra",
+      "terrain": 1.09,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Maharashtra-D16",
+      "state": "Maharashtra",
+      "terrain": 1.5,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 18
+    },
+    {
+      "name": "Maharashtra-D17",
+      "state": "Maharashtra",
+      "terrain": 1.61,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 19
+    },
+    {
+      "name": "Maharashtra-D18",
+      "state": "Maharashtra",
+      "terrain": 1.22,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 14
+    },
+    {
+      "name": "Maharashtra-D19",
+      "state": "Maharashtra",
+      "terrain": 1.13,
+      "security": 2,
+      "constituencies": 9,
+      "latency": 13
+    },
+    {
+      "name": "Maharashtra-D20",
+      "state": "Maharashtra",
+      "terrain": 1.4,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 16
+    },
+    {
+      "name": "Maharashtra-D21",
+      "state": "Maharashtra",
+      "terrain": 1.48,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 17
+    },
+    {
+      "name": "Maharashtra-D22",
+      "state": "Maharashtra",
+      "terrain": 1.69,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 20
+    },
+    {
+      "name": "Maharashtra-D23",
+      "state": "Maharashtra",
+      "terrain": 1.6,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 19
+    },
+    {
+      "name": "Maharashtra-D24",
+      "state": "Maharashtra",
+      "terrain": 1.05,
+      "security": 2,
+      "constituencies": 4,
+      "latency": 12
+    },
+    {
+      "name": "Maharashtra-D25",
+      "state": "Maharashtra",
+      "terrain": 1.61,
+      "security": 2,
+      "constituencies": 3,
+      "latency": 19
+    },
+    {
+      "name": "Maharashtra-D26",
+      "state": "Maharashtra",
+      "terrain": 1.01,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 12
+    },
+    {
+      "name": "Maharashtra-D27",
+      "state": "Maharashtra",
+      "terrain": 1.18,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 14
+    },
+    {
+      "name": "Maharashtra-D28",
+      "state": "Maharashtra",
+      "terrain": 1.3,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 15
+    },
+    {
+      "name": "Maharashtra-D29",
+      "state": "Maharashtra",
+      "terrain": 1.58,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 18
+    },
+    {
+      "name": "Maharashtra-D30",
+      "state": "Maharashtra",
+      "terrain": 1.34,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 16
+    },
+    {
+      "name": "Maharashtra-D31",
+      "state": "Maharashtra",
+      "terrain": 1.48,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 17
+    },
+    {
+      "name": "Maharashtra-D32",
+      "state": "Maharashtra",
+      "terrain": 1.14,
+      "security": 2,
+      "constituencies": 5,
+      "latency": 13
+    },
+    {
+      "name": "Maharashtra-D33",
+      "state": "Maharashtra",
+      "terrain": 1.34,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 16
+    },
+    {
+      "name": "Maharashtra-D34",
+      "state": "Maharashtra",
+      "terrain": 1.64,
+      "security": 2,
+      "constituencies": 8,
+      "latency": 19
+    },
+    {
+      "name": "Maharashtra-D35",
+      "state": "Maharashtra",
+      "terrain": 1.5,
+      "security": 2,
+      "constituencies": 7,
+      "latency": 18
+    },
+    {
+      "name": "Maharashtra-D36",
+      "state": "Maharashtra",
+      "terrain": 1.32,
+      "security": 2,
+      "constituencies": 6,
+      "latency": 15
+    },
+    {
+      "name": "West Bengal-D1",
+      "state": "West Bengal",
+      "terrain": 1.6,
+      "security": 4,
+      "constituencies": 4,
+      "latency": 19
+    },
+    {
+      "name": "West Bengal-D2",
+      "state": "West Bengal",
+      "terrain": 1.06,
+      "security": 4,
+      "constituencies": 7,
+      "latency": 12
+    },
+    {
+      "name": "West Bengal-D3",
+      "state": "West Bengal",
+      "terrain": 1.02,
+      "security": 4,
+      "constituencies": 3,
+      "latency": 12
+    },
+    {
+      "name": "West Bengal-D4",
+      "state": "West Bengal",
+      "terrain": 1.14,
+      "security": 4,
+      "constituencies": 8,
+      "latency": 13
+    },
+    {
+      "name": "West Bengal-D5",
+      "state": "West Bengal",
+      "terrain": 1.5,
+      "security": 4,
+      "constituencies": 5,
+      "latency": 18
+    },
+    {
+      "name": "West Bengal-D6",
+      "state": "West Bengal",
+      "terrain": 1.27,
+      "security": 4,
+      "constituencies": 4,
+      "latency": 15
+    },
+    {
+      "name": "West Bengal-D7",
+      "state": "West Bengal",
+      "terrain": 0.91,
+      "security": 4,
+      "constituencies": 5,
+      "latency": 10
+    },
+    {
+      "name": "West Bengal-D8",
+      "state": "West Bengal",
+      "terrain": 1.35,
+      "security": 4,
+      "constituencies": 6,
+      "latency": 16
+    },
+    {
+      "name": "West Bengal-D9",
+      "state": "West Bengal",
+      "terrain": 1.54,
+      "security": 4,
+      "constituencies": 7,
+      "latency": 18
+    },
+    {
+      "name": "West Bengal-D10",
+      "state": "West Bengal",
+      "terrain": 1.49,
+      "security": 4,
+      "constituencies": 6,
+      "latency": 17
+    },
+    {
+      "name": "West Bengal-D11",
+      "state": "West Bengal",
+      "terrain": 1.18,
+      "security": 4,
+      "constituencies": 4,
+      "latency": 14
+    },
+    {
+      "name": "West Bengal-D12",
+      "state": "West Bengal",
+      "terrain": 1.13,
+      "security": 4,
+      "constituencies": 9,
+      "latency": 13
+    },
+    {
+      "name": "West Bengal-D13",
+      "state": "West Bengal",
+      "terrain": 1.26,
+      "security": 4,
+      "constituencies": 9,
+      "latency": 15
+    },
+    {
+      "name": "West Bengal-D14",
+      "state": "West Bengal",
+      "terrain": 1.3,
+      "security": 4,
+      "constituencies": 9,
+      "latency": 15
+    },
+    {
+      "name": "West Bengal-D15",
+      "state": "West Bengal",
+      "terrain": 0.95,
+      "security": 4,
+      "constituencies": 9,
+      "latency": 11
+    },
+    {
+      "name": "West Bengal-D16",
+      "state": "West Bengal",
+      "terrain": 1.21,
+      "security": 4,
+      "constituencies": 7,
+      "latency": 14
+    },
+    {
+      "name": "West Bengal-D17",
+      "state": "West Bengal",
+      "terrain": 1.29,
+      "security": 4,
+      "constituencies": 3,
+      "latency": 15
+    },
+    {
+      "name": "West Bengal-D18",
+      "state": "West Bengal",
+      "terrain": 1.31,
+      "security": 4,
+      "constituencies": 4,
+      "latency": 15
+    },
+    {
+      "name": "West Bengal-D19",
+      "state": "West Bengal",
+      "terrain": 1.36,
+      "security": 4,
+      "constituencies": 3,
+      "latency": 16
+    },
+    {
+      "name": "West Bengal-D20",
+      "state": "West Bengal",
+      "terrain": 1.56,
+      "security": 4,
+      "constituencies": 5,
+      "latency": 18
+    },
+    {
+      "name": "West Bengal-D21",
+      "state": "West Bengal",
+      "terrain": 0.98,
+      "security": 4,
+      "constituencies": 4,
+      "latency": 11
+    },
+    {
+      "name": "West Bengal-D22",
+      "state": "West Bengal",
+      "terrain": 1.05,
+      "security": 4,
+      "constituencies": 8,
+      "latency": 12
+    },
+    {
+      "name": "West Bengal-D23",
+      "state": "West Bengal",
+      "terrain": 1.35,
+      "security": 4,
+      "constituencies": 9,
+      "latency": 16
+    },
+    {
+      "name": "Odisha-D1",
+      "state": "Odisha",
+      "terrain": 1.87,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 22
+    },
+    {
+      "name": "Odisha-D2",
+      "state": "Odisha",
+      "terrain": 1.83,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 21
+    },
+    {
+      "name": "Odisha-D3",
+      "state": "Odisha",
+      "terrain": 1.52,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 18
+    },
+    {
+      "name": "Odisha-D4",
+      "state": "Odisha",
+      "terrain": 1.53,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 18
+    },
+    {
+      "name": "Odisha-D5",
+      "state": "Odisha",
+      "terrain": 1.85,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 22
+    },
+    {
+      "name": "Odisha-D6",
+      "state": "Odisha",
+      "terrain": 1.68,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 20
+    },
+    {
+      "name": "Odisha-D7",
+      "state": "Odisha",
+      "terrain": 1.2,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 14
+    },
+    {
+      "name": "Odisha-D8",
+      "state": "Odisha",
+      "terrain": 1.31,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 15
+    },
+    {
+      "name": "Odisha-D9",
+      "state": "Odisha",
+      "terrain": 1.27,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 15
+    },
+    {
+      "name": "Odisha-D10",
+      "state": "Odisha",
+      "terrain": 1.83,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 21
+    },
+    {
+      "name": "Odisha-D11",
+      "state": "Odisha",
+      "terrain": 1.48,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 17
+    },
+    {
+      "name": "Odisha-D12",
+      "state": "Odisha",
+      "terrain": 1.21,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 14
+    },
+    {
+      "name": "Odisha-D13",
+      "state": "Odisha",
+      "terrain": 1.35,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 16
+    },
+    {
+      "name": "Odisha-D14",
+      "state": "Odisha",
+      "terrain": 1.68,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 20
+    },
+    {
+      "name": "Odisha-D15",
+      "state": "Odisha",
+      "terrain": 1.49,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 17
+    },
+    {
+      "name": "Odisha-D16",
+      "state": "Odisha",
+      "terrain": 1.58,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 18
+    },
+    {
+      "name": "Odisha-D17",
+      "state": "Odisha",
+      "terrain": 1.86,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 22
+    },
+    {
+      "name": "Odisha-D18",
+      "state": "Odisha",
+      "terrain": 1.26,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 15
+    },
+    {
+      "name": "Odisha-D19",
+      "state": "Odisha",
+      "terrain": 1.43,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 17
+    },
+    {
+      "name": "Odisha-D20",
+      "state": "Odisha",
+      "terrain": 1.65,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 19
+    },
+    {
+      "name": "Odisha-D21",
+      "state": "Odisha",
+      "terrain": 1.43,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 17
+    },
+    {
+      "name": "Odisha-D22",
+      "state": "Odisha",
+      "terrain": 1.86,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 22
+    },
+    {
+      "name": "Odisha-D23",
+      "state": "Odisha",
+      "terrain": 1.75,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 21
+    },
+    {
+      "name": "Odisha-D24",
+      "state": "Odisha",
+      "terrain": 1.74,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 20
+    },
+    {
+      "name": "Odisha-D25",
+      "state": "Odisha",
+      "terrain": 1.41,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 16
+    },
+    {
+      "name": "Odisha-D26",
+      "state": "Odisha",
+      "terrain": 1.83,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 21
+    },
+    {
+      "name": "Odisha-D27",
+      "state": "Odisha",
+      "terrain": 1.73,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 20
+    },
+    {
+      "name": "Odisha-D28",
+      "state": "Odisha",
+      "terrain": 1.59,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 19
+    },
+    {
+      "name": "Odisha-D29",
+      "state": "Odisha",
+      "terrain": 1.55,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 18
+    },
+    {
+      "name": "Odisha-D30",
+      "state": "Odisha",
+      "terrain": 1.52,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 18
+    },
+    {
+      "name": "Bihar-D1",
+      "state": "Bihar",
+      "terrain": 1.11,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Bihar-D2",
+      "state": "Bihar",
+      "terrain": 1.15,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Bihar-D3",
+      "state": "Bihar",
+      "terrain": 0.94,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 11
+    },
+    {
+      "name": "Bihar-D4",
+      "state": "Bihar",
+      "terrain": 0.92,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 11
+    },
+    {
+      "name": "Bihar-D5",
+      "state": "Bihar",
+      "terrain": 0.94,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 11
+    },
+    {
+      "name": "Bihar-D6",
+      "state": "Bihar",
+      "terrain": 1.05,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 12
+    },
+    {
+      "name": "Bihar-D7",
+      "state": "Bihar",
+      "terrain": 1.19,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Bihar-D8",
+      "state": "Bihar",
+      "terrain": 1.17,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Bihar-D9",
+      "state": "Bihar",
+      "terrain": 0.82,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 9
+    },
+    {
+      "name": "Bihar-D10",
+      "state": "Bihar",
+      "terrain": 0.94,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 11
+    },
+    {
+      "name": "Bihar-D11",
+      "state": "Bihar",
+      "terrain": 1.1,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 13
+    },
+    {
+      "name": "Bihar-D12",
+      "state": "Bihar",
+      "terrain": 1.33,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 15
+    },
+    {
+      "name": "Bihar-D13",
+      "state": "Bihar",
+      "terrain": 1.23,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 14
+    },
+    {
+      "name": "Bihar-D14",
+      "state": "Bihar",
+      "terrain": 0.94,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 11
+    },
+    {
+      "name": "Bihar-D15",
+      "state": "Bihar",
+      "terrain": 0.88,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 10
+    },
+    {
+      "name": "Bihar-D16",
+      "state": "Bihar",
+      "terrain": 1.04,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 12
+    },
+    {
+      "name": "Bihar-D17",
+      "state": "Bihar",
+      "terrain": 1.38,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 16
+    },
+    {
+      "name": "Bihar-D18",
+      "state": "Bihar",
+      "terrain": 1.08,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 12
+    },
+    {
+      "name": "Bihar-D19",
+      "state": "Bihar",
+      "terrain": 1.15,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 13
+    },
+    {
+      "name": "Bihar-D20",
+      "state": "Bihar",
+      "terrain": 1.12,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 13
+    },
+    {
+      "name": "Bihar-D21",
+      "state": "Bihar",
+      "terrain": 0.99,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 11
+    },
+    {
+      "name": "Bihar-D22",
+      "state": "Bihar",
+      "terrain": 1.04,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 12
+    },
+    {
+      "name": "Bihar-D23",
+      "state": "Bihar",
+      "terrain": 1.5,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 18
+    },
+    {
+      "name": "Bihar-D24",
+      "state": "Bihar",
+      "terrain": 1.36,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 16
+    },
+    {
+      "name": "Bihar-D25",
+      "state": "Bihar",
+      "terrain": 0.91,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 10
+    },
+    {
+      "name": "Bihar-D26",
+      "state": "Bihar",
+      "terrain": 0.87,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 10
+    },
+    {
+      "name": "Bihar-D27",
+      "state": "Bihar",
+      "terrain": 1.41,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 16
+    },
+    {
+      "name": "Bihar-D28",
+      "state": "Bihar",
+      "terrain": 0.8,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 9
+    },
+    {
+      "name": "Bihar-D29",
+      "state": "Bihar",
+      "terrain": 1.28,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 15
+    },
+    {
+      "name": "Bihar-D30",
+      "state": "Bihar",
+      "terrain": 1.47,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 17
+    },
+    {
+      "name": "Bihar-D31",
+      "state": "Bihar",
+      "terrain": 1.19,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 14
+    },
+    {
+      "name": "Bihar-D32",
+      "state": "Bihar",
+      "terrain": 1.38,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 16
+    },
+    {
+      "name": "Bihar-D33",
+      "state": "Bihar",
+      "terrain": 1.4,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 16
+    },
+    {
+      "name": "Bihar-D34",
+      "state": "Bihar",
+      "terrain": 1.15,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 13
+    },
+    {
+      "name": "Bihar-D35",
+      "state": "Bihar",
+      "terrain": 1.36,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 16
+    },
+    {
+      "name": "Bihar-D36",
+      "state": "Bihar",
+      "terrain": 1.05,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 12
+    },
+    {
+      "name": "Bihar-D37",
+      "state": "Bihar",
+      "terrain": 1.35,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 16
+    },
+    {
+      "name": "Bihar-D38",
+      "state": "Bihar",
+      "terrain": 0.91,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 10
+    },
+    {
+      "name": "Tamil Nadu-D1",
+      "state": "Tamil Nadu",
+      "terrain": 0.97,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 11
+    },
+    {
+      "name": "Tamil Nadu-D2",
+      "state": "Tamil Nadu",
+      "terrain": 1.31,
+      "security": 1,
+      "constituencies": 9,
+      "latency": 15
+    },
+    {
+      "name": "Tamil Nadu-D3",
+      "state": "Tamil Nadu",
+      "terrain": 0.93,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 11
+    },
+    {
+      "name": "Tamil Nadu-D4",
+      "state": "Tamil Nadu",
+      "terrain": 1.28,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 15
+    },
+    {
+      "name": "Tamil Nadu-D5",
+      "state": "Tamil Nadu",
+      "terrain": 1.34,
+      "security": 1,
+      "constituencies": 9,
+      "latency": 16
+    },
+    {
+      "name": "Tamil Nadu-D6",
+      "state": "Tamil Nadu",
+      "terrain": 0.96,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 11
+    },
+    {
+      "name": "Tamil Nadu-D7",
+      "state": "Tamil Nadu",
+      "terrain": 1.47,
+      "security": 1,
+      "constituencies": 7,
+      "latency": 17
+    },
+    {
+      "name": "Tamil Nadu-D8",
+      "state": "Tamil Nadu",
+      "terrain": 1.3,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 15
+    },
+    {
+      "name": "Tamil Nadu-D9",
+      "state": "Tamil Nadu",
+      "terrain": 1.12,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 13
+    },
+    {
+      "name": "Tamil Nadu-D10",
+      "state": "Tamil Nadu",
+      "terrain": 1.24,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Tamil Nadu-D11",
+      "state": "Tamil Nadu",
+      "terrain": 1.17,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Tamil Nadu-D12",
+      "state": "Tamil Nadu",
+      "terrain": 1.12,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 13
+    },
+    {
+      "name": "Tamil Nadu-D13",
+      "state": "Tamil Nadu",
+      "terrain": 1.17,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 14
+    },
+    {
+      "name": "Tamil Nadu-D14",
+      "state": "Tamil Nadu",
+      "terrain": 1.41,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 16
+    },
+    {
+      "name": "Tamil Nadu-D15",
+      "state": "Tamil Nadu",
+      "terrain": 1.48,
+      "security": 1,
+      "constituencies": 3,
+      "latency": 17
+    },
+    {
+      "name": "Tamil Nadu-D16",
+      "state": "Tamil Nadu",
+      "terrain": 0.89,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 10
+    },
+    {
+      "name": "Tamil Nadu-D17",
+      "state": "Tamil Nadu",
+      "terrain": 1.15,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 13
+    },
+    {
+      "name": "Tamil Nadu-D18",
+      "state": "Tamil Nadu",
+      "terrain": 1.11,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 13
+    },
+    {
+      "name": "Tamil Nadu-D19",
+      "state": "Tamil Nadu",
+      "terrain": 0.93,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 11
+    },
+    {
+      "name": "Tamil Nadu-D20",
+      "state": "Tamil Nadu",
+      "terrain": 1.0,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 12
+    },
+    {
+      "name": "Tamil Nadu-D21",
+      "state": "Tamil Nadu",
+      "terrain": 1.22,
+      "security": 1,
+      "constituencies": 3,
+      "latency": 14
+    },
+    {
+      "name": "Tamil Nadu-D22",
+      "state": "Tamil Nadu",
+      "terrain": 0.84,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 10
+    },
+    {
+      "name": "Tamil Nadu-D23",
+      "state": "Tamil Nadu",
+      "terrain": 1.21,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Tamil Nadu-D24",
+      "state": "Tamil Nadu",
+      "terrain": 0.97,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 11
+    },
+    {
+      "name": "Tamil Nadu-D25",
+      "state": "Tamil Nadu",
+      "terrain": 0.89,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 10
+    },
+    {
+      "name": "Tamil Nadu-D26",
+      "state": "Tamil Nadu",
+      "terrain": 1.09,
+      "security": 1,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Tamil Nadu-D27",
+      "state": "Tamil Nadu",
+      "terrain": 1.18,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 14
+    },
+    {
+      "name": "Tamil Nadu-D28",
+      "state": "Tamil Nadu",
+      "terrain": 1.06,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 12
+    },
+    {
+      "name": "Tamil Nadu-D29",
+      "state": "Tamil Nadu",
+      "terrain": 1.38,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 16
+    },
+    {
+      "name": "Tamil Nadu-D30",
+      "state": "Tamil Nadu",
+      "terrain": 0.89,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 10
+    },
+    {
+      "name": "Tamil Nadu-D31",
+      "state": "Tamil Nadu",
+      "terrain": 0.83,
+      "security": 1,
+      "constituencies": 9,
+      "latency": 9
+    },
+    {
+      "name": "Tamil Nadu-D32",
+      "state": "Tamil Nadu",
+      "terrain": 1.32,
+      "security": 1,
+      "constituencies": 9,
+      "latency": 15
+    },
+    {
+      "name": "Tamil Nadu-D33",
+      "state": "Tamil Nadu",
+      "terrain": 1.03,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 12
+    },
+    {
+      "name": "Tamil Nadu-D34",
+      "state": "Tamil Nadu",
+      "terrain": 1.0,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 12
+    },
+    {
+      "name": "Tamil Nadu-D35",
+      "state": "Tamil Nadu",
+      "terrain": 0.94,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 11
+    },
+    {
+      "name": "Tamil Nadu-D36",
+      "state": "Tamil Nadu",
+      "terrain": 0.95,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 11
+    },
+    {
+      "name": "Tamil Nadu-D37",
+      "state": "Tamil Nadu",
+      "terrain": 1.06,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 12
+    },
+    {
+      "name": "Tamil Nadu-D38",
+      "state": "Tamil Nadu",
+      "terrain": 1.11,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 13
+    },
+    {
+      "name": "Gujarat-D1",
+      "state": "Gujarat",
+      "terrain": 1.04,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 12
+    },
+    {
+      "name": "Gujarat-D2",
+      "state": "Gujarat",
+      "terrain": 1.3,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 15
+    },
+    {
+      "name": "Gujarat-D3",
+      "state": "Gujarat",
+      "terrain": 1.12,
+      "security": 1,
+      "constituencies": 7,
+      "latency": 13
+    },
+    {
+      "name": "Gujarat-D4",
+      "state": "Gujarat",
+      "terrain": 1.2,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Gujarat-D5",
+      "state": "Gujarat",
+      "terrain": 1.1,
+      "security": 1,
+      "constituencies": 3,
+      "latency": 13
+    },
+    {
+      "name": "Gujarat-D6",
+      "state": "Gujarat",
+      "terrain": 1.13,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 13
+    },
+    {
+      "name": "Gujarat-D7",
+      "state": "Gujarat",
+      "terrain": 0.93,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 11
+    },
+    {
+      "name": "Gujarat-D8",
+      "state": "Gujarat",
+      "terrain": 1.12,
+      "security": 1,
+      "constituencies": 9,
+      "latency": 13
+    },
+    {
+      "name": "Gujarat-D9",
+      "state": "Gujarat",
+      "terrain": 1.06,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 12
+    },
+    {
+      "name": "Gujarat-D10",
+      "state": "Gujarat",
+      "terrain": 0.83,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 9
+    },
+    {
+      "name": "Gujarat-D11",
+      "state": "Gujarat",
+      "terrain": 0.97,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 11
+    },
+    {
+      "name": "Gujarat-D12",
+      "state": "Gujarat",
+      "terrain": 1.5,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 18
+    },
+    {
+      "name": "Gujarat-D13",
+      "state": "Gujarat",
+      "terrain": 1.45,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 17
+    },
+    {
+      "name": "Gujarat-D14",
+      "state": "Gujarat",
+      "terrain": 1.07,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 12
+    },
+    {
+      "name": "Gujarat-D15",
+      "state": "Gujarat",
+      "terrain": 0.84,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 10
+    },
+    {
+      "name": "Gujarat-D16",
+      "state": "Gujarat",
+      "terrain": 1.48,
+      "security": 1,
+      "constituencies": 9,
+      "latency": 17
+    },
+    {
+      "name": "Gujarat-D17",
+      "state": "Gujarat",
+      "terrain": 1.23,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 14
+    },
+    {
+      "name": "Gujarat-D18",
+      "state": "Gujarat",
+      "terrain": 1.05,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 12
+    },
+    {
+      "name": "Gujarat-D19",
+      "state": "Gujarat",
+      "terrain": 1.11,
+      "security": 1,
+      "constituencies": 8,
+      "latency": 13
+    },
+    {
+      "name": "Gujarat-D20",
+      "state": "Gujarat",
+      "terrain": 1.32,
+      "security": 1,
+      "constituencies": 7,
+      "latency": 15
+    },
+    {
+      "name": "Gujarat-D21",
+      "state": "Gujarat",
+      "terrain": 0.97,
+      "security": 1,
+      "constituencies": 3,
+      "latency": 11
+    },
+    {
+      "name": "Gujarat-D22",
+      "state": "Gujarat",
+      "terrain": 1.19,
+      "security": 1,
+      "constituencies": 7,
+      "latency": 14
+    },
+    {
+      "name": "Gujarat-D23",
+      "state": "Gujarat",
+      "terrain": 0.97,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 11
+    },
+    {
+      "name": "Gujarat-D24",
+      "state": "Gujarat",
+      "terrain": 1.17,
+      "security": 1,
+      "constituencies": 9,
+      "latency": 14
+    },
+    {
+      "name": "Gujarat-D25",
+      "state": "Gujarat",
+      "terrain": 0.94,
+      "security": 1,
+      "constituencies": 7,
+      "latency": 11
+    },
+    {
+      "name": "Gujarat-D26",
+      "state": "Gujarat",
+      "terrain": 0.98,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 11
+    },
+    {
+      "name": "Gujarat-D27",
+      "state": "Gujarat",
+      "terrain": 1.22,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 14
+    },
+    {
+      "name": "Gujarat-D28",
+      "state": "Gujarat",
+      "terrain": 1.26,
+      "security": 1,
+      "constituencies": 3,
+      "latency": 15
+    },
+    {
+      "name": "Gujarat-D29",
+      "state": "Gujarat",
+      "terrain": 1.29,
+      "security": 1,
+      "constituencies": 4,
+      "latency": 15
+    },
+    {
+      "name": "Gujarat-D30",
+      "state": "Gujarat",
+      "terrain": 0.9,
+      "security": 1,
+      "constituencies": 9,
+      "latency": 10
+    },
+    {
+      "name": "Gujarat-D31",
+      "state": "Gujarat",
+      "terrain": 0.94,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 11
+    },
+    {
+      "name": "Gujarat-D32",
+      "state": "Gujarat",
+      "terrain": 1.41,
+      "security": 1,
+      "constituencies": 6,
+      "latency": 16
+    },
+    {
+      "name": "Gujarat-D33",
+      "state": "Gujarat",
+      "terrain": 0.86,
+      "security": 1,
+      "constituencies": 5,
+      "latency": 10
+    },
+    {
+      "name": "Assam-D1",
+      "state": "Assam",
+      "terrain": 1.66,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 19
+    },
+    {
+      "name": "Assam-D2",
+      "state": "Assam",
+      "terrain": 1.66,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 19
+    },
+    {
+      "name": "Assam-D3",
+      "state": "Assam",
+      "terrain": 1.4,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 16
+    },
+    {
+      "name": "Assam-D4",
+      "state": "Assam",
+      "terrain": 1.39,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 16
+    },
+    {
+      "name": "Assam-D5",
+      "state": "Assam",
+      "terrain": 1.25,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 15
+    },
+    {
+      "name": "Assam-D6",
+      "state": "Assam",
+      "terrain": 1.57,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 18
+    },
+    {
+      "name": "Assam-D7",
+      "state": "Assam",
+      "terrain": 1.31,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 15
+    },
+    {
+      "name": "Assam-D8",
+      "state": "Assam",
+      "terrain": 1.66,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 19
+    },
+    {
+      "name": "Assam-D9",
+      "state": "Assam",
+      "terrain": 1.48,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 17
+    },
+    {
+      "name": "Assam-D10",
+      "state": "Assam",
+      "terrain": 1.87,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 22
+    },
+    {
+      "name": "Assam-D11",
+      "state": "Assam",
+      "terrain": 1.6,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 19
+    },
+    {
+      "name": "Assam-D12",
+      "state": "Assam",
+      "terrain": 1.7,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 20
+    },
+    {
+      "name": "Assam-D13",
+      "state": "Assam",
+      "terrain": 1.28,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 15
+    },
+    {
+      "name": "Assam-D14",
+      "state": "Assam",
+      "terrain": 1.8,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 21
+    },
+    {
+      "name": "Assam-D15",
+      "state": "Assam",
+      "terrain": 1.29,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 15
+    },
+    {
+      "name": "Assam-D16",
+      "state": "Assam",
+      "terrain": 1.29,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 15
+    },
+    {
+      "name": "Assam-D17",
+      "state": "Assam",
+      "terrain": 1.53,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 18
+    },
+    {
+      "name": "Assam-D18",
+      "state": "Assam",
+      "terrain": 1.78,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 21
+    },
+    {
+      "name": "Assam-D19",
+      "state": "Assam",
+      "terrain": 1.89,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 22
+    },
+    {
+      "name": "Assam-D20",
+      "state": "Assam",
+      "terrain": 1.58,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 18
+    },
+    {
+      "name": "Assam-D21",
+      "state": "Assam",
+      "terrain": 1.88,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 22
+    },
+    {
+      "name": "Assam-D22",
+      "state": "Assam",
+      "terrain": 1.67,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 20
+    },
+    {
+      "name": "Assam-D23",
+      "state": "Assam",
+      "terrain": 1.66,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 19
+    },
+    {
+      "name": "Assam-D24",
+      "state": "Assam",
+      "terrain": 1.56,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 18
+    },
+    {
+      "name": "Assam-D25",
+      "state": "Assam",
+      "terrain": 1.79,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 21
+    },
+    {
+      "name": "Assam-D26",
+      "state": "Assam",
+      "terrain": 1.55,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 18
+    },
+    {
+      "name": "Assam-D27",
+      "state": "Assam",
+      "terrain": 1.86,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 22
+    },
+    {
+      "name": "Assam-D28",
+      "state": "Assam",
+      "terrain": 1.3,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 15
+    },
+    {
+      "name": "Assam-D29",
+      "state": "Assam",
+      "terrain": 1.69,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 20
+    },
+    {
+      "name": "Assam-D30",
+      "state": "Assam",
+      "terrain": 1.68,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 20
+    },
+    {
+      "name": "Assam-D31",
+      "state": "Assam",
+      "terrain": 1.42,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 17
+    },
+    {
+      "name": "Manipur-D1",
+      "state": "Manipur",
+      "terrain": 2.2,
+      "security": 5,
+      "constituencies": 3,
+      "latency": 26
+    },
+    {
+      "name": "Manipur-D2",
+      "state": "Manipur",
+      "terrain": 2.44,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 29
+    },
+    {
+      "name": "Manipur-D3",
+      "state": "Manipur",
+      "terrain": 1.9,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 22
+    },
+    {
+      "name": "Manipur-D4",
+      "state": "Manipur",
+      "terrain": 2.12,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 25
+    },
+    {
+      "name": "Manipur-D5",
+      "state": "Manipur",
+      "terrain": 2.44,
+      "security": 5,
+      "constituencies": 4,
+      "latency": 29
+    },
+    {
+      "name": "Manipur-D6",
+      "state": "Manipur",
+      "terrain": 1.97,
+      "security": 5,
+      "constituencies": 6,
+      "latency": 23
+    },
+    {
+      "name": "Manipur-D7",
+      "state": "Manipur",
+      "terrain": 2.04,
+      "security": 5,
+      "constituencies": 5,
+      "latency": 24
+    },
+    {
+      "name": "Manipur-D8",
+      "state": "Manipur",
+      "terrain": 2.47,
+      "security": 5,
+      "constituencies": 5,
+      "latency": 29
+    },
+    {
+      "name": "Manipur-D9",
+      "state": "Manipur",
+      "terrain": 1.83,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 21
+    },
+    {
+      "name": "Manipur-D10",
+      "state": "Manipur",
+      "terrain": 2.06,
+      "security": 5,
+      "constituencies": 6,
+      "latency": 24
+    },
+    {
+      "name": "Manipur-D11",
+      "state": "Manipur",
+      "terrain": 2.22,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 26
+    },
+    {
+      "name": "Manipur-D12",
+      "state": "Manipur",
+      "terrain": 2.41,
+      "security": 5,
+      "constituencies": 7,
+      "latency": 28
+    },
+    {
+      "name": "Manipur-D13",
+      "state": "Manipur",
+      "terrain": 2.13,
+      "security": 5,
+      "constituencies": 9,
+      "latency": 25
+    },
+    {
+      "name": "Manipur-D14",
+      "state": "Manipur",
+      "terrain": 2.36,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 28
+    },
+    {
+      "name": "Manipur-D15",
+      "state": "Manipur",
+      "terrain": 1.92,
+      "security": 5,
+      "constituencies": 8,
+      "latency": 23
+    },
+    {
+      "name": "Manipur-D16",
+      "state": "Manipur",
+      "terrain": 1.97,
+      "security": 5,
+      "constituencies": 4,
+      "latency": 23
+    },
+    {
+      "name": "Punjab-D1",
+      "state": "Punjab",
+      "terrain": 1.18,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 14
+    },
+    {
+      "name": "Punjab-D2",
+      "state": "Punjab",
+      "terrain": 1.31,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 15
+    },
+    {
+      "name": "Punjab-D3",
+      "state": "Punjab",
+      "terrain": 1.27,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 15
+    },
+    {
+      "name": "Punjab-D4",
+      "state": "Punjab",
+      "terrain": 1.07,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 12
+    },
+    {
+      "name": "Punjab-D5",
+      "state": "Punjab",
+      "terrain": 1.19,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 14
+    },
+    {
+      "name": "Punjab-D6",
+      "state": "Punjab",
+      "terrain": 0.95,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 11
+    },
+    {
+      "name": "Punjab-D7",
+      "state": "Punjab",
+      "terrain": 0.91,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 10
+    },
+    {
+      "name": "Punjab-D8",
+      "state": "Punjab",
+      "terrain": 1.24,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 14
+    },
+    {
+      "name": "Punjab-D9",
+      "state": "Punjab",
+      "terrain": 1.42,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 17
+    },
+    {
+      "name": "Punjab-D10",
+      "state": "Punjab",
+      "terrain": 1.03,
+      "security": 3,
+      "constituencies": 5,
+      "latency": 12
+    },
+    {
+      "name": "Punjab-D11",
+      "state": "Punjab",
+      "terrain": 1.23,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 14
+    },
+    {
+      "name": "Punjab-D12",
+      "state": "Punjab",
+      "terrain": 1.45,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 17
+    },
+    {
+      "name": "Punjab-D13",
+      "state": "Punjab",
+      "terrain": 1.15,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 13
+    },
+    {
+      "name": "Punjab-D14",
+      "state": "Punjab",
+      "terrain": 1.25,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 15
+    },
+    {
+      "name": "Punjab-D15",
+      "state": "Punjab",
+      "terrain": 1.03,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 12
+    },
+    {
+      "name": "Punjab-D16",
+      "state": "Punjab",
+      "terrain": 1.36,
+      "security": 3,
+      "constituencies": 3,
+      "latency": 16
+    },
+    {
+      "name": "Punjab-D17",
+      "state": "Punjab",
+      "terrain": 1.43,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 17
+    },
+    {
+      "name": "Punjab-D18",
+      "state": "Punjab",
+      "terrain": 0.8,
+      "security": 3,
+      "constituencies": 4,
+      "latency": 9
+    },
+    {
+      "name": "Punjab-D19",
+      "state": "Punjab",
+      "terrain": 1.19,
+      "security": 3,
+      "constituencies": 7,
+      "latency": 14
+    },
+    {
+      "name": "Punjab-D20",
+      "state": "Punjab",
+      "terrain": 1.1,
+      "security": 3,
+      "constituencies": 6,
+      "latency": 13
+    },
+    {
+      "name": "Punjab-D21",
+      "state": "Punjab",
+      "terrain": 1.0,
+      "security": 3,
+      "constituencies": 8,
+      "latency": 12
+    },
+    {
+      "name": "Punjab-D22",
+      "state": "Punjab",
+      "terrain": 1.48,
+      "security": 3,
+      "constituencies": 9,
+      "latency": 17
+    }
+  ]
+}

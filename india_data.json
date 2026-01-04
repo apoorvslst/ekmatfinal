@@ -1,0 +1,256 @@
+{
+  "states": [
+    {
+      "name": "Jammu & Kashmir",
+      "terrain_difficulty": 2.8,
+      "security_sensitivity": 5,
+      "voter_population": 8700000,
+      "assembly_seats": 90,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Himachal Pradesh",
+      "terrain_difficulty": 2.5,
+      "security_sensitivity": 1,
+      "voter_population": 5600000,
+      "assembly_seats": 68,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Punjab",
+      "terrain_difficulty": 1.0,
+      "security_sensitivity": 3,
+      "voter_population": 21400000,
+      "assembly_seats": 117,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Haryana",
+      "terrain_difficulty": 1.0,
+      "security_sensitivity": 2,
+      "voter_population": 19800000,
+      "assembly_seats": 90,
+      "current_term_end": 2029
+    },
+    {
+      "name": "Uttarakhand",
+      "terrain_difficulty": 2.4,
+      "security_sensitivity": 1,
+      "voter_population": 8200000,
+      "assembly_seats": 70,
+      "current_term_end": 2029
+    },
+    {
+      "name": "Delhi",
+      "terrain_difficulty": 1.0,
+      "security_sensitivity": 2,
+      "voter_population": 15000000,
+      "assembly_seats": 70,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Uttar Pradesh",
+      "terrain_difficulty": 1.0,
+      "security_sensitivity": 2,
+      "voter_population": 153000000,
+      "assembly_seats": 403,
+      "current_term_end": 2029
+    },
+    {
+      "name": "Madhya Pradesh",
+      "terrain_difficulty": 1.3,
+      "security_sensitivity": 2,
+      "voter_population": 56000000,
+      "assembly_seats": 230,
+      "current_term_end": 2025
+    },
+    {
+      "name": "Chhattisgarh",
+      "terrain_difficulty": 1.6,
+      "security_sensitivity": 5,
+      "voter_population": 20500000,
+      "assembly_seats": 90,
+      "current_term_end": 2026
+    },
+    {
+      "name": "Rajasthan",
+      "terrain_difficulty": 1.2,
+      "security_sensitivity": 1,
+      "voter_population": 52000000,
+      "assembly_seats": 200,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Gujarat",
+      "terrain_difficulty": 1.0,
+      "security_sensitivity": 1,
+      "voter_population": 49000000,
+      "assembly_seats": 182,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Maharashtra",
+      "terrain_difficulty": 1.2,
+      "security_sensitivity": 2,
+      "voter_population": 96000000,
+      "assembly_seats": 288,
+      "current_term_end": 2025
+    },
+    {
+      "name": "Goa",
+      "terrain_difficulty": 1.1,
+      "security_sensitivity": 1,
+      "voter_population": 1100000,
+      "assembly_seats": 40,
+      "current_term_end": 2026
+    },
+    {
+      "name": "Bihar",
+      "terrain_difficulty": 1.0,
+      "security_sensitivity": 3,
+      "voter_population": 76000000,
+      "assembly_seats": 243,
+      "current_term_end": 2025
+    },
+    {
+      "name": "Jharkhand",
+      "terrain_difficulty": 1.5,
+      "security_sensitivity": 4,
+      "voter_population": 25000000,
+      "assembly_seats": 81,
+      "current_term_end": 2028
+    },
+    {
+      "name": "West Bengal",
+      "terrain_difficulty": 1.1,
+      "security_sensitivity": 4,
+      "voter_population": 75000000,
+      "assembly_seats": 294,
+      "current_term_end": 2025
+    },
+    {
+      "name": "Odisha",
+      "terrain_difficulty": 1.4,
+      "security_sensitivity": 3,
+      "voter_population": 33000000,
+      "assembly_seats": 147,
+      "current_term_end": 2029
+    },
+    {
+      "name": "Andhra Pradesh",
+      "terrain_difficulty": 1.1,
+      "security_sensitivity": 2,
+      "voter_population": 41000000,
+      "assembly_seats": 175,
+      "current_term_end": 2026
+    },
+    {
+      "name": "Telangana",
+      "terrain_difficulty": 1.1,
+      "security_sensitivity": 2,
+      "voter_population": 33000000,
+      "assembly_seats": 119,
+      "current_term_end": 2029
+    },
+    {
+      "name": "Karnataka",
+      "terrain_difficulty": 1.2,
+      "security_sensitivity": 2,
+      "voter_population": 54000000,
+      "assembly_seats": 224,
+      "current_term_end": 2025
+    },
+    {
+      "name": "Tamil Nadu",
+      "terrain_difficulty": 1.0,
+      "security_sensitivity": 1,
+      "voter_population": 63000000,
+      "assembly_seats": 234,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Kerala",
+      "terrain_difficulty": 1.3,
+      "security_sensitivity": 2,
+      "voter_population": 27000000,
+      "assembly_seats": 140,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Sikkim",
+      "terrain_difficulty": 2.6,
+      "security_sensitivity": 1,
+      "voter_population": 450000,
+      "assembly_seats": 32,
+      "current_term_end": 2028
+    },
+    {
+      "name": "Assam",
+      "terrain_difficulty": 1.4,
+      "security_sensitivity": 3,
+      "voter_population": 24000000,
+      "assembly_seats": 126,
+      "current_term_end": 2027
+    },
+    {
+      "name": "Arunachal Pradesh",
+      "terrain_difficulty": 2.9,
+      "security_sensitivity": 2,
+      "voter_population": 850000,
+      "assembly_seats": 60,
+      "current_term_end": 2029
+    },
+    {
+      "name": "Nagaland",
+      "terrain_difficulty": 2.0,
+      "security_sensitivity": 3,
+      "voter_population": 1300000,
+      "assembly_seats": 60,
+      "current_term_end": 2027
+    },
+    {
+      "name": "Manipur",
+      "terrain_difficulty": 2.0,
+      "security_sensitivity": 5,
+      "voter_population": 2000000,
+      "assembly_seats": 60,
+      "current_term_end": 2025
+    },
+    {
+      "name": "Mizoram",
+      "terrain_difficulty": 2.2,
+      "security_sensitivity": 1,
+      "voter_population": 850000,
+      "assembly_seats": 40,
+      "current_term_end": 2027
+    },
+    {
+      "name": "Tripura",
+      "terrain_difficulty": 1.5,
+      "security_sensitivity": 2,
+      "voter_population": 2800000,
+      "assembly_seats": 60,
+      "current_term_end": 2029
+    },
+    {
+      "name": "Meghalaya",
+      "terrain_difficulty": 1.8,
+      "security_sensitivity": 1,
+      "voter_population": 2200000,
+      "assembly_seats": 60,
+      "current_term_end": 2027
+    }
+  ],
+  "inventory": {
+    "manufacturing_capacity_monthly": 250000,
+    "unit_costs": {
+      "control_unit": 9800,
+      "ballot_unit": 8000,
+      "vvpat": 16000
+    },
+    "current_stock": {
+      "EVMs": 2000000,
+      "VVPATs": 1500000
+    }
+  }
+}
