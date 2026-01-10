@@ -1,0 +1,287 @@
+
+import React, { useState, useEffect } from 'react';
+import { useSimulation } from '../hooks/useSimulation';
+import IndiaMapSVG from '../components/IndiaMapSVG';
+import AnalyticsCharts from '../components/AnalyticsCharts';
+import ScenarioPanel from '../components/ScenarioPanel';
+import ConstitutionalImpact from '../components/ConstitutionalImpact';
+import MetricsCards from '../components/MetricsCards';
+import TimelineSlider from '../components/TimelineSlider';
+import LokMitra from '../components/LokMitra';
+import { Database, Download, Calendar, X } from 'lucide-react';
+import clsx from 'clsx';
+import { INDIAN_STATES } from '../lib/simulationEngine';
+
+export default function Home() {
+    const { scenario, results, updateScenario, resetScenario, triggerReelection } = useSimulation();
+
+    // Local state for timeline
+    const [currentYear, setCurrentYear] = useState(scenario.baseYear);
+    const [isPlaying, setIsPlaying] = useState(false);
+    const [selectedState, setSelectedState] = useState(null);
+    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+    // Draggable Panel State
+    const [panelPos, setPanelPos] = useState({ x: 1000, y: 100 });
+
+    // Set initial position on mount
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            setPanelPos({ x: window.innerWidth - 350, y: 100 });
+        }
+    }, []);
+
+    const handleDragStart = (e) => {
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const startPanelX = panelPos.x;
+        const startPanelY = panelPos.y;
+
+        const onMouseMove = (moveEvent) => {
+            setPanelPos({
+                x: startPanelX + (moveEvent.clientX - startX),
+                y: startPanelY + (moveEvent.clientY - startY)
+            });
+        };
+
+        const onMouseUp = () => {
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+        };
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+    };
+
+    // Derive current year result
+    const currentYearResult = results.find(r => r.year === currentYear) || results[0];
+
+    // Auto-play logic
+    useEffect(() => {
+        let interval;
+        if (isPlaying) {
+            interval = setInterval(() => {
+                setCurrentYear(prev => {
+                    if (prev >= scenario.baseYear + 15) {
+                        setIsPlaying(false);
+                        return prev;
+                    }
+                    return prev + 1;
+                });
+            }, 1000); // 1 sec per year
+        }
+        return () => clearInterval(interval);
+    }, [isPlaying, scenario.baseYear]);
+
+    // Sync year if baseYear changes
+    useEffect(() => {
+        if (currentYear < scenario.baseYear) setCurrentYear(scenario.baseYear);
+    }, [scenario.baseYear]);
+
+    // Close overlay when switching modes
+    useEffect(() => {
+        setSelectedState(null);
+    }, [scenario.reelectionMode]);
+
+    // Handle Map Interaction based on Mode
+    const handleStateClick = (state) => {
+        if (scenario.reelectionMode === 'custom') {
+            // Direct Trigger
+            triggerReelection(state.code, currentYear);
+        } else {
+            // Select for Details (Default behavior)
+            setSelectedState(state);
+        }
+    };
+
+    return (
+        <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-20 relative">
+
+            {/* Navbar */}
+            <header className="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200">
+                <div className="max-w-[1400px] mx-auto px-4 h-16 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                        <div className="bg-indigo-600 p-2 text-white">
+                            <Database size={20} />
+                        </div>
+                        <div>
+                            <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-700 to-indigo-500 font-serif tracking-tight">
+                                EKMAT Engine
+                            </h1>
+                            <p className="text-[10px] text-slate-500 font-medium tracking-wider uppercase">EKakrit Matdata Anukaran Taknik</p>
+                        </div>
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <span className="text-xs font-medium px-3 py-1 bg-slate-100 rounded-none text-slate-600">v2.5.0 K-Logic</span>
+                        <button className="text-sm font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-2">
+                            <Download size={16} /> Export Report
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+
+
+            {/* SIMULATION SECTION: Timeline Sticks only within this block */}
+            <div className="relative pb-12">
+
+                {/* 1. Timeline Control (Full Width, Sticky) */}
+                <div className="sticky top-16 z-40 w-full">
+                    <TimelineSlider
+                        year={currentYear}
+                        minYear={scenario.baseYear}
+                        maxYear={scenario.baseYear + 15}
+                        onChange={setCurrentYear}
+                        isPlaying={isPlaying}
+                        onTogglePlay={() => setIsPlaying(!isPlaying)}
+                        onOpenSettings={() => setIsSettingsOpen(!isSettingsOpen)}
+                    />
+                </div>
+
+                <div className="max-w-[1400px] mx-auto p-4 lg:p-6 space-y-8">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                        {/* LEFT COLUMN: Map (60%) */}
+                        <div className="lg:col-span-7 space-y-6">
+                            {/* Map Container */}
+                            <div className="bg-white shadow-lg border border-slate-200 overflow-hidden h-full flex flex-col">
+                                <div className="p-4 border-b border-slate-100 flex justify-between items-center shrink-0">
+                                    <h2 className="font-serif font-bold text-slate-800">Geospatial Synchronization</h2>
+                                    <span className={clsx(
+                                        "px-2 py-0.5 text-xs font-bold uppercase",
+                                        currentYearResult.isSyncYear ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"
+                                    )}>
+                                        {currentYearResult.isSyncYear ? "General Election Year" : "Off-Cycle Year"}
+                                    </span>
+                                </div>
+                                <div className="p-2 flex-1 relative min-h-[400px]">
+                                    <IndiaMapSVG
+                                        year={currentYear}
+                                        baseYear={scenario.baseYear}
+                                        scheduledStates={currentYearResult.electionsScheduled}
+                                        onStateClick={handleStateClick}
+                                    />
+                                    {/* Overlay for Selected State */}
+                                    {selectedState && (
+                                        <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur border border-slate-200 p-4 shadow-xl max-w-xs animate-in slide-in-from-bottom-2 z-20">
+                                            <div className="flex justify-between items-start mb-2">
+                                                <div>
+                                                    <p className="text-[10px] text-indigo-500 uppercase tracking-wide font-bold">Interactive Control</p>
+                                                    <h3 className="text-xl font-bold text-slate-800 leading-tight">
+                                                        {selectedState.name}
+                                                    </h3>
+                                                </div>
+                                                <button onClick={() => setSelectedState(null)} className="text-slate-400 hover:text-slate-600"><X size={14} /></button>
+                                            </div>
+
+                                            <div className="space-y-2 mt-3">
+                                                <div className="p-2 bg-slate-50 text-[10px] text-slate-500 rounded border border-slate-100">
+                                                    Status: {currentYearResult.electionsScheduled.includes(selectedState.code) ? "Election Active" : "Term Active"}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        {/* RIGHT COLUMN: Metrics Grid (40%) */}
+                        <div className="lg:col-span-5 flex flex-col gap-6">
+                            <div className="bg-slate-50 border border-slate-200 p-4 h-full">
+                                <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Live Metrics</h3>
+                                <MetricsCards currentYearResult={currentYearResult} />
+                            </div>
+
+                            {/* Warnings Area (Moved here to fill sidebar) */}
+                            {/* Warnings Area (Permanent) */}
+                            <div className="bg-red-50 border border-red-200 p-4 shadow-sm flex-1 flex flex-col min-h-[150px]">
+                                <h3 className="text-sm font-bold text-red-800 uppercase mb-2 flex items-center gap-2 shrink-0">
+                                    <span className="relative flex h-2 w-2">
+                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-none bg-blue-400 opacity-75"></span>
+                                        <span className="relative inline-flex rounded-none h-2 w-2 bg-blue-500"></span>
+                                    </span>
+                                    Simulation Events
+                                </h3>
+                                <div className="flex-1 overflow-y-auto pr-1">
+                                    {currentYearResult.warnings.length > 0 ? (
+                                        <ul className="space-y-1">
+                                            {currentYearResult.warnings.map((w, i) => (
+                                                <li key={i} className="text-red-700 text-[10px] font-medium flex items-start gap-2">
+                                                    <span>•</span> {w}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    ) : (
+                                        <div className="h-full flex items-center justify-center text-[10px] text-red-300 italic">
+                                            System Nominal. No Critical Events.
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* BOTTOM ROW: Analytics Charts */}
+                        <div className="lg:col-span-12 pt-6 border-t border-slate-200">
+                            <h3 className="text-sm font-bold text-slate-700 mb-4 uppercase tracking-widest">Financial & Logistical Projections</h3>
+                            <AnalyticsCharts results={results} />
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            {/* 4. Constitutional Impact Section (Outside Sticky Scope) */}
+            <div className="max-w-[1400px] mx-auto p-4 lg:p-6">
+                <ConstitutionalImpact />
+            </div>
+
+            {/* SETTINGS FLOATING PANEL (Draggable) */}
+            {
+                isSettingsOpen && (
+                    <div
+                        className="fixed z-[100] w-80 max-h-[80vh] bg-white/95 backdrop-blur-md shadow-2xl border border-slate-200 flex flex-col animate-in fade-in zoom-in-95 duration-200"
+                        style={{ left: panelPos.x, top: panelPos.y }}
+                    >
+                        {/* Draggable Header */}
+                        <div
+                            onMouseDown={handleDragStart}
+                            className="p-3 border-b border-slate-200 flex justify-between items-center bg-slate-100/50 cursor-move select-none"
+                        >
+                            <h3 className="font-bold text-slate-800 uppercase tracking-widest text-xs flex items-center gap-2">
+                                <Database size={12} className="text-indigo-600" /> Live Calibration
+                            </h3>
+                            <div className="flex items-center gap-2">
+                                <span className="text-[10px] text-slate-400 uppercase tracking-wider font-bold">Drag Me</span>
+                                <button
+                                    onClick={(e) => { e.stopPropagation(); setIsSettingsOpen(false); }}
+                                    className="p-1 hover:bg-slate-200 rounded text-slate-500"
+                                >
+                                    <X size={16} />
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="flex-1 overflow-y-auto p-2">
+                            <ScenarioPanel
+                                scenario={scenario}
+                                updateScenario={updateScenario}
+                                resetScenario={resetScenario}
+                            />
+                        </div>
+
+                        <div className="p-3 bg-slate-50 border-t border-slate-100 text-[10px] text-slate-400 text-center">
+                            Position: {Math.round(panelPos.x)}, {Math.round(panelPos.y)}
+                        </div>
+                    </div>
+                )
+            }
+
+            {/* LokMitra AI Assistant */}
+            <LokMitra currentYearResult={currentYearResult} scenario={scenario} />
+
+        </div >
+    );
+}
+
