@@ -25,7 +25,7 @@ export default function Footer({ onNavigate }) {
                     <div>
                         <h4 className="font-bold text-white mb-4 uppercase text-xs tracking-wider">{t('headingProject')}</h4>
                         <ul className="space-y-2 text-sm">
-                            <li><a href="#" className="hover:text-indigo-400 transition-colors">{t('linkMethodology')}</a></li>
+
                             <li>
                                 <a
                                     href="https://github.com/devGP7/h4final/blob/main/README.md"
@@ -64,21 +64,24 @@ export default function Footer({ onNavigate }) {
                         <h4 className="font-bold text-white mb-4 uppercase text-xs tracking-wider">{t('headingDataSources')}</h4>
                         <ul className="space-y-2 text-sm">
                             <li className="flex items-center gap-2">
-                                <Database size={14} className="text-indigo-400" />
-                                <span>{t('linkECI')}</span>
-                            </li>
-                            <li className="flex items-center gap-2">
                                 <FileText size={14} className="text-indigo-400" />
-                                <span>{t('linkLawComm')}</span>
+                                <a href="https://onoe.gov.in/HLC-Report-en" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">
+                                    Kovind Committee
+                                </a>
                             </li>
                             <li className="flex items-center gap-2">
-                                <Globe size={14} className="text-indigo-400" />
-                                <span>{t('linkCensus')}</span>
+                                <Database size={14} className="text-indigo-400" />
+                                <a href="https://www.kaggle.com/datasets/boomfire1omupadhyay/staff-budget-stateelection-50year" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">
+                                    Expenses Data (State-wise)
+                                </a>
                             </li>
                             <li className="flex items-center gap-2">
                                 <Shield size={14} className="text-indigo-400" />
-                                <span>{t('linkCRPF')}</span>
+                                <a href="https://www.kaggle.com/datasets/lennanlev/last-50-years-lok-sabha-election" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition-colors">
+                                    Security & Staff Data
+                                </a>
                             </li>
+
                         </ul>
                     </div>
 

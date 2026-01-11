@@ -1,10 +1,17 @@
-
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import { Play } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import demoVideo from '../assets/Screen Recording 2026-01-11 212252.mp4';
 
 export default function DemoSection() {
     const { t } = useLanguage();
+    const videoRef = useRef(null);
+
+    useEffect(() => {
+        if (videoRef.current) {
+            videoRef.current.playbackRate = 2.0;
+        }
+    }, []);
 
     return (
         <section className="bg-white border-b border-slate-200 py-20 relative overflow-hidden">
@@ -29,27 +36,18 @@ export default function DemoSection() {
 
                 {/* Video Container */}
                 <div className="relative aspect-video max-w-4xl mx-auto overflow-hidden shadow-2xl shadow-indigo-200 border border-slate-200 rounded-xl group">
-
-                    {/* Placeholder / Thumbnail - In a real app, replace with <video> or youtube embed */}
-                    <div className="absolute inset-0 bg-slate-100 flex items-center justify-center bg-[url('https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=2560&auto=format&fit=crop')] bg-cover bg-center group-hover:opacity-90 transition-opacity duration-500">
-                        <div className="absolute inset-0 bg-slate-900/20" />
-
-                        <button className="relative z-10 w-20 h-20 bg-white/80 backdrop-blur-md border border-white/40 flex items-center justify-center text-indigo-600 rounded-full group-hover:scale-110 group-hover:bg-white transition-all duration-300 shadow-xl">
-                            <Play size={32} className="ml-1 fill-current" />
-                        </button>
-                    </div>
-
-                    {/* Actual Video Tag (Uncomment and use provided asset path) */}
-                    {/* 
-                    <video 
+                    <video
+                        ref={videoRef}
                         className="w-full h-full object-cover"
                         controls
-                        poster="/path/to/poster.jpg"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
                     >
-                        <source src="/path/to/demo_video.mp4" type="video/mp4" />
+                        <source src={demoVideo} type="video/mp4" />
                         Your browser does not support the video tag.
-                    </video> 
-                    */}
+                    </video>
                 </div>
 
                 {/* Decorative Elements */}

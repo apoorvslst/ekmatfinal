@@ -14,9 +14,9 @@ This document outlines the rigorous data-driven approach used in the "One Nation
 
 | Metric | Official Estimate | Source Authority |
 | :--- | :--- | :--- |
-| **Simultaneous Election Cost (2029)** | **₹7,951 Crores** (Baseline Ops) + **₹10,000 Cr** (EVM Cycle) | [ECI Submission to Kovind-HLC](https://economictimes.indiatimes.com/news/politics-and-nation/eci-estimates-rs-10000-crore-for-new-evms-every-15-years-for-simultaneous-polls) |
+| **Simultaneous Election Cost (2029)** | **₹7,951 Crores** (Baseline Ops) + **₹10,000 Cr** (EVM Cycle) | [ECI Submission to Kovind-HLC](https://onoe.gov.in/HLC-Report-en) |
 | **Cost Per Vote (2024 Benchmark)** | **~₹1,400** (Combined LS + Assembly) | [Centre for Media Studies (CMS) Analysis 2024](https://www.indiatoday.in/diu/story/lok-sabha-elections-expenditure-most-expensive-poll-inflation-2516489-2024-03-19) |
-| **EVM Requirement (2029)** | Shortfall of **26.5L BUs**, **17.8L CUs**, **17.8L VVPATs** | [HLC Report Vol 2, Chapter 4 (Logistics)](https://onoe.gov.in) |
+| **EVM Requirement (2029)** | Shortfall of **26.5L BUs**, **17.8L CUs**, **17.8L VVPATs** | [Kovind Committee HLC Report Vol 2, Chapter 4](https://onoe.gov.in/HLC-Report-en) |
 | **Polling Station Cap** | **1,200 Voters** (Reduced from 1500) | [ECI 2024 Guidelines](https://economictimes.indiatimes.com/news/politics-and-nation/eci-norms-polling-stations) |
 
 ## 3. Simulation Metrics (Official Formulas)
@@ -51,3 +51,7 @@ This document outlines the rigorous data-driven approach used in the "One Nation
 | **Telangana** | 119 | **~295** | csv row `Telangana,2023` -> Grand Total Budget: 292.0 Cr |
 
 *Note: Minor rounding is applied for UI readability.*
+
+## 6. Key Reference Documents
+*   **Kovind Committee (HLC) Report on ONOE:** [Download Full Report](https://onoe.gov.in/HLC-Report-en)
+*   **Law Commission of India (Report No. 272):** Constitutional Framework.

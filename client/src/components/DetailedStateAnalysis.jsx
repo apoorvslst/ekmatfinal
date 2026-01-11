@@ -317,15 +317,15 @@ export default function DetailedStateAnalysis() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
                     {/* LEFT: Controls */}
-                    <div className="lg:col-span-3 space-y-4">
-                        <div className="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+                    <div className="lg:col-span-3 space-y-4 sticky top-20 h-fit">
+                        <div className="bg-white p-4 shadow-sm border border-slate-200">
                             <h2 className="text-xs font-bold uppercase text-slate-400 tracking-wider mb-4">Simulation Parameters</h2>
 
                             <div className="space-y-4">
                                 <div>
                                     <label className="text-xs font-semibold text-slate-700">State</label>
                                     <select
-                                        className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 rounded text-sm"
+                                        className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 text-sm"
                                         value={selectedState}
                                         onChange={(e) => setSelectedState(e.target.value)}
                                     >
@@ -337,7 +337,7 @@ export default function DetailedStateAnalysis() {
                                     <label className="text-xs font-semibold text-slate-700">Target Year</label>
                                     <input
                                         type="number"
-                                        className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 rounded text-sm"
+                                        className="w-full mt-1 p-2 bg-slate-50 border border-slate-300 text-sm"
                                         value={targetYear}
                                         onChange={(e) => setTargetYear(Number(e.target.value))}
                                     />
@@ -350,7 +350,7 @@ export default function DetailedStateAnalysis() {
                                     </div>
                                     <input
                                         type="range" min="0" max="15" step="0.1"
-                                        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600 mt-2"
+                                        className="w-full h-1.5 bg-slate-200 appearance-none cursor-pointer accent-blue-600 mt-2"
                                         value={inflation}
                                         onChange={(e) => setInflation(Number(e.target.value))}
                                     />
@@ -364,7 +364,7 @@ export default function DetailedStateAnalysis() {
                                     </div>
                                     <input
                                         type="range" min="0" max="5" step="0.01"
-                                        className="w-full h-1.5 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600 mt-2"
+                                        className="w-full h-1.5 bg-slate-200 appearance-none cursor-pointer accent-blue-600 mt-2"
                                         value={popGrowth}
                                         onChange={(e) => setPopGrowth(Number(e.target.value))}
                                     />
@@ -378,7 +378,7 @@ export default function DetailedStateAnalysis() {
                                     </div>
                                     <input
                                         type="range" min="1.0" max="1.5" step="0.05"
-                                        className="w-full h-1.5 bg-red-100 rounded-lg appearance-none cursor-pointer accent-red-600 mt-2"
+                                        className="w-full h-1.5 bg-red-100 appearance-none cursor-pointer accent-red-600 mt-2"
                                         value={crisisFactor}
                                         onChange={(e) => setCrisisFactor(Number(e.target.value))}
                                     />
@@ -388,7 +388,7 @@ export default function DetailedStateAnalysis() {
 
                         <button
                             onClick={handleExport}
-                            className="w-full bg-emerald-50 hover:bg-emerald-100 p-4 rounded-xl border border-emerald-100 flex items-center justify-between transition-colors group"
+                            className="w-full bg-emerald-50 hover:bg-emerald-100 p-4 border border-emerald-100 flex items-center justify-between transition-colors group"
                         >
                             <div className="flex items-center gap-2">
                                 <FileText className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform" />
@@ -414,10 +414,10 @@ export default function DetailedStateAnalysis() {
                                 </div>
 
                                 {/* 2. RESOURCE BREAKDOWN */}
-                                <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                                <div className="bg-white shadow-sm border border-slate-200 overflow-hidden">
                                     <div className="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
                                         <h3 className="font-bold text-slate-700 text-sm uppercase">Resource Allocation Plan</h3>
-                                        <div className="text-xs font-mono text-slate-500 bg-slate-200 px-2 py-1 rounded">
+                                        <div className="text-xs font-mono text-slate-500 bg-slate-200 px-2 py-1">
                                             Model: XGBoost Weighted Simulation
                                         </div>
                                     </div>
@@ -460,7 +460,7 @@ export default function DetailedStateAnalysis() {
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
                                     {/* Detailed Budget Table */}
-                                    <div className="md:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200">
+                                    <div className="md:col-span-2 bg-white shadow-sm border border-slate-200">
                                         <div className="px-6 py-4 border-b border-slate-100 bg-slate-50">
                                             <h3 className="font-bold text-slate-700 text-sm uppercase">Financial Bifurcation</h3>
                                         </div>
@@ -476,7 +476,7 @@ export default function DetailedStateAnalysis() {
                                     </div>
 
                                     {/* Pie Chart */}
-                                    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col items-center justify-center">
+                                    <div className="bg-white shadow-sm border border-slate-200 p-4 flex flex-col items-center justify-center">
                                         <h4 className="text-xs font-bold text-slate-400 uppercase mb-4">Budget Split</h4>
                                         <div className="w-full h-48">
                                             <ResponsiveContainer width="100%" height="100%">
@@ -522,7 +522,7 @@ const MetricCard = ({ label, value, icon: Icon, color }) => {
     };
 
     return (
-        <div className={`p-4 rounded-xl border ${colorClasses[color]} flex flex-col justify-between h-28`}>
+        <div className={`p-4 border ${colorClasses[color]} flex flex-col justify-between h-28`}>
             <div className="flex items-start justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider opacity-70">{label}</span>
                 <Icon className="w-5 h-5 opacity-80" />

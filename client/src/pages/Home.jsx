@@ -233,111 +233,113 @@ export default function Home() {
             {/* SIMULATION SECTION: Timeline Sticks only within this block */}
             {/* SIMULATION SECTION: Timeline Sticks only within this block */}
             <div className="relative pb-12" ref={reportRef}>
+                <div className="relative">
 
-                {/* 1. Timeline Control (Full Width, Sticky) */}
-                <div className="sticky top-16 z-40 w-full">
-                    <TimelineSlider
-                        year={currentYear}
-                        minYear={scenario.baseYear}
-                        maxYear={scenario.baseYear + 15}
-                        onChange={setCurrentYear}
-                        isPlaying={isPlaying}
-                        onTogglePlay={() => setIsPlaying(!isPlaying)}
-                        onOpenSettings={() => setIsSettingsOpen(!isSettingsOpen)}
-                    />
-                </div>
+                    {/* 1. Timeline Control (Full Width, Sticky) */}
+                    <div className="sticky top-16 z-40 w-full">
+                        <TimelineSlider
+                            year={currentYear}
+                            minYear={scenario.baseYear}
+                            maxYear={scenario.baseYear + 15}
+                            onChange={setCurrentYear}
+                            isPlaying={isPlaying}
+                            onTogglePlay={() => setIsPlaying(!isPlaying)}
+                            onOpenSettings={() => setIsSettingsOpen(!isSettingsOpen)}
+                        />
+                    </div>
 
-                <div className="max-w-[1400px] mx-auto p-4 lg:p-6 space-y-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <div className="max-w-[1400px] mx-auto p-4 lg:p-6 space-y-8">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-                        {/* LEFT COLUMN: Map (60%) */}
-                        <div className="lg:col-span-7 space-y-6">
-                            {/* Map Container */}
-                            <div className="bg-white shadow-lg border border-slate-200 overflow-hidden h-full flex flex-col">
-                                <div className="p-4 border-b border-slate-100 flex justify-between items-center shrink-0">
-                                    <h2 className="font-serif font-bold text-slate-800">{t('geoSync')}</h2>
-                                    <span className={clsx(
-                                        "px-2 py-0.5 text-xs font-bold uppercase",
-                                        currentYearResult.isSyncYear ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"
-                                    )}>
-                                        {currentYearResult.isSyncYear ? t('genElectionYear') : t('offCycleYear')}
-                                    </span>
-                                </div>
-                                <div className="p-2 flex-1 relative min-h-[400px]">
-                                    <IndiaMapSVG
-                                        year={currentYear}
-                                        baseYear={scenario.baseYear}
-                                        scheduledStates={currentYearResult.electionsScheduled}
-                                        failedStates={currentYearResult.failedElections || []}
-                                        onStateClick={handleStateClick}
-                                    />
-                                    {/* Overlay for Selected State */}
-                                    {selectedState && (
-                                        <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur border border-slate-200 p-4 shadow-xl max-w-xs animate-in slide-in-from-bottom-2 z-20">
-                                            <div className="flex justify-between items-start mb-2">
-                                                <div>
-                                                    <p className="text-[10px] text-indigo-500 uppercase tracking-wide font-bold">{t('interactiveFocus')}</p>
-                                                    <h3 className="text-xl font-bold text-slate-800 leading-tight">
-                                                        {selectedState.name}
-                                                    </h3>
+                            {/* LEFT COLUMN: Map (60%) */}
+                            <div className="lg:col-span-7 space-y-6">
+                                {/* Map Container */}
+                                <div className="bg-white shadow-lg border border-slate-200 overflow-hidden h-full flex flex-col">
+                                    <div className="p-4 border-b border-slate-100 flex justify-between items-center shrink-0">
+                                        <h2 className="font-serif font-bold text-slate-800">{t('geoSync')}</h2>
+                                        <span className={clsx(
+                                            "px-2 py-0.5 text-xs font-bold uppercase",
+                                            currentYearResult.isSyncYear ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"
+                                        )}>
+                                            {currentYearResult.isSyncYear ? t('genElectionYear') : t('offCycleYear')}
+                                        </span>
+                                    </div>
+                                    <div className="p-2 flex-1 relative min-h-[400px]">
+                                        <IndiaMapSVG
+                                            year={currentYear}
+                                            baseYear={scenario.baseYear}
+                                            scheduledStates={currentYearResult.electionsScheduled}
+                                            failedStates={currentYearResult.failedElections || []}
+                                            onStateClick={handleStateClick}
+                                        />
+                                        {/* Overlay for Selected State */}
+                                        {selectedState && (
+                                            <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur border border-slate-200 p-4 shadow-xl max-w-xs animate-in slide-in-from-bottom-2 z-20">
+                                                <div className="flex justify-between items-start mb-2">
+                                                    <div>
+                                                        <p className="text-[10px] text-indigo-500 uppercase tracking-wide font-bold">{t('interactiveFocus')}</p>
+                                                        <h3 className="text-xl font-bold text-slate-800 leading-tight">
+                                                            {selectedState.name}
+                                                        </h3>
+                                                    </div>
+                                                    <button onClick={() => setSelectedState(null)} className="text-slate-400 hover:text-slate-600"><X size={14} /></button>
                                                 </div>
-                                                <button onClick={() => setSelectedState(null)} className="text-slate-400 hover:text-slate-600"><X size={14} /></button>
-                                            </div>
 
-                                            <div className="space-y-2 mt-3">
-                                                <div className="p-2 bg-slate-50 text-[10px] text-slate-500 rounded border border-slate-100">
-                                                    {t('status')}: {currentYearResult.electionsScheduled.includes(selectedState.code) ? t('electionActive') : t('termActive')}
+                                                <div className="space-y-2 mt-3">
+                                                    <div className="p-2 bg-slate-50 text-[10px] text-slate-500 rounded border border-slate-100">
+                                                        {t('status')}: {currentYearResult.electionsScheduled.includes(selectedState.code) ? t('electionActive') : t('termActive')}
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    )}
+                                        )}
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            {/* RIGHT COLUMN: Metrics Grid (40%) */}
+                            <div className="lg:col-span-5 flex flex-col gap-6">
+                                <div className="bg-slate-50 border border-slate-200 p-4 h-full">
+                                    <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Live Metrics</h3>
+                                    <MetricsCards currentYearResult={currentYearResult} />
+                                </div>
+
+                                {/* Warnings Area (Moved here to fill sidebar) */}
+                                {/* Warnings Area (Permanent) */}
+                                <div className="bg-red-50 border border-red-200 p-4 shadow-sm flex-1 flex flex-col min-h-[150px]">
+                                    <h3 className="text-sm font-bold text-red-800 uppercase mb-2 flex items-center gap-2 shrink-0">
+                                        <span className="relative flex h-2 w-2">
+                                            <span className="animate-ping absolute inline-flex h-full w-full rounded-none bg-blue-400 opacity-75"></span>
+                                            <span className="relative inline-flex rounded-none h-2 w-2 bg-blue-500"></span>
+                                        </span>
+                                        Simulation Events
+                                    </h3>
+                                    <div className="flex-1 overflow-y-auto pr-1">
+                                        {currentYearResult.warnings.length > 0 ? (
+                                            <ul className="space-y-1">
+                                                {currentYearResult.warnings.map((w, i) => (
+                                                    <li key={i} className="text-red-700 text-[10px] font-medium flex items-start gap-2">
+                                                        <span>•</span> {w}
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        ) : (
+                                            <div className="h-full flex items-center justify-center text-[10px] text-red-300 italic">
+                                                System Nominal. No Critical Events.
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
 
-
-                        </div>
-
-                        {/* RIGHT COLUMN: Metrics Grid (40%) */}
-                        <div className="lg:col-span-5 flex flex-col gap-6">
-                            <div className="bg-slate-50 border border-slate-200 p-4 h-full">
-                                <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">Live Metrics</h3>
-                                <MetricsCards currentYearResult={currentYearResult} />
+                            {/* BOTTOM ROW: Analytics Charts */}
+                            <div className="lg:col-span-12 pt-6 border-t border-slate-200">
+                                <h3 className="text-sm font-bold text-slate-700 mb-4 uppercase tracking-widest">Financial & Logistical Projections</h3>
+                                <AnalyticsCharts results={results} />
                             </div>
 
-                            {/* Warnings Area (Moved here to fill sidebar) */}
-                            {/* Warnings Area (Permanent) */}
-                            <div className="bg-red-50 border border-red-200 p-4 shadow-sm flex-1 flex flex-col min-h-[150px]">
-                                <h3 className="text-sm font-bold text-red-800 uppercase mb-2 flex items-center gap-2 shrink-0">
-                                    <span className="relative flex h-2 w-2">
-                                        <span className="animate-ping absolute inline-flex h-full w-full rounded-none bg-blue-400 opacity-75"></span>
-                                        <span className="relative inline-flex rounded-none h-2 w-2 bg-blue-500"></span>
-                                    </span>
-                                    Simulation Events
-                                </h3>
-                                <div className="flex-1 overflow-y-auto pr-1">
-                                    {currentYearResult.warnings.length > 0 ? (
-                                        <ul className="space-y-1">
-                                            {currentYearResult.warnings.map((w, i) => (
-                                                <li key={i} className="text-red-700 text-[10px] font-medium flex items-start gap-2">
-                                                    <span>•</span> {w}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    ) : (
-                                        <div className="h-full flex items-center justify-center text-[10px] text-red-300 italic">
-                                            System Nominal. No Critical Events.
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
                         </div>
-
-                        {/* BOTTOM ROW: Analytics Charts */}
-                        <div className="lg:col-span-12 pt-6 border-t border-slate-200">
-                            <h3 className="text-sm font-bold text-slate-700 mb-4 uppercase tracking-widest">Financial & Logistical Projections</h3>
-                            <AnalyticsCharts results={results} />
-                        </div>
-
                     </div>
                 </div>
                 {/* 4. Detailed State Budget Simulation (New Section) */}
