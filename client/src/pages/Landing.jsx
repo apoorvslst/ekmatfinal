@@ -2,8 +2,11 @@
 import React, { useRef } from 'react';
 import InteractiveMap from '../components/InteractiveMap';
 import { ArrowRight, Activity, TrendingUp, Landmark as VoteIcon } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
-export default function LandingPage({ onStart }) {
+export default function LandingPage({ onStart, onImpact }) {
+    const { t } = useLanguage();
+
     return (
         <section className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-100 text-slate-900 flex items-center relative overflow-hidden">
             {/* Background Patterns */}
@@ -27,21 +30,21 @@ export default function LandingPage({ onStart }) {
                         </div>
                         <div>
                             <h2 className="text-3xl font-serif font-bold tracking-tight text-slate-900 leading-none">
-                                EKMAT
+                                {t('title')}
                             </h2>
-                            <p className="text-[10px] font-semibold text-slate-500">Ekakrit Matdata Anukaran Taknik</p>
+                            <p className="text-[10px] font-semibold text-slate-500">{t('tagline')}</p>
                             <p className="text-[10px] text-orange-600 uppercase tracking-[0.2em] font-bold">One Nation • One Election</p>
                         </div>
                     </div>
 
 
                     <h1 className="text-5xl md:text-7xl font-extrabold leading-[1.1] tracking-tight text-slate-900 drop-shadow-sm">
-                        Synchronize <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600">Democracy.</span>
+                        {t('titleSync')} <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-600">{t('titleDemocracy')}</span>
                     </h1>
 
                     <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-xl font-medium">
-                        Experience the constitutional, financial, and logistical impact of "One Nation, One Election" through our advanced predictive simulation engine.
+                        {t('descLanding')}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-4 pt-4">
@@ -49,27 +52,30 @@ export default function LandingPage({ onStart }) {
                             onClick={onStart}
                             className="bg-orange-600 hover:bg-orange-700 text-white transition-all hover:scale-105 active:scale-95 px-8 py-4 rounded-xl text-lg font-bold shadow-xl shadow-orange-200 flex items-center gap-2 group ring-2 ring-orange-100"
                         >
-                            Launch Simulator
+                            {t('btnLaunch')}
                             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                         </button>
 
-                        <button className="px-8 py-4 rounded-xl text-lg font-bold text-slate-600 hover:bg-white hover:shadow-md border border-slate-200 transition-all bg-white/50">
-                            Methodology
+                        <button
+                            onClick={onImpact}
+                            className="px-8 py-4 rounded-xl text-lg font-bold text-slate-600 hover:bg-white hover:shadow-md border border-slate-200 transition-all bg-white/50"
+                        >
+                            {t('btnImpact')}
                         </button>
                     </div>
 
                     <div className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200">
                         <div>
                             <div className="text-3xl font-bold text-slate-900">₹15k Cr</div>
-                            <div className="text-sm text-slate-500">Avg. Annual Savings</div>
+                            <div className="text-sm text-slate-500">{t('stat1Label')}</div>
                         </div>
                         <div>
                             <div className="text-3xl font-bold text-slate-900">450+</div>
-                            <div className="text-sm text-slate-500">Gov Days Gained</div>
+                            <div className="text-sm text-slate-500">{t('stat2Label')}</div>
                         </div>
                         <div>
                             <div className="text-3xl font-bold text-slate-900">100%</div>
-                            <div className="text-sm text-slate-500">Constitutional Sync</div>
+                            <div className="text-sm text-slate-500">{t('stat3Label')}</div>
                         </div>
                     </div>
                 </div>

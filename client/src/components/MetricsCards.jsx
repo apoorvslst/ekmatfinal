@@ -1,6 +1,7 @@
 import React from 'react';
 import { TrendingUp, Zap, ShieldAlert, Activity, Cpu, Users, MapPin } from 'lucide-react';
 import { INDIAN_STATES } from '../lib/simulationEngine';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const MetricCard = ({ label, value, unit, icon: Icon, color }) => {
     const colorMap = {
@@ -34,70 +35,71 @@ const MetricCard = ({ label, value, unit, icon: Icon, color }) => {
 };
 
 export default function MetricsCards({ currentYearResult }) {
+    const { t } = useLanguage();
     if (!currentYearResult) return null;
 
-    // --- Calcs for New Metrics ---
+    // --- Calcs for New Metrics (Source: DATA_SOURCES.md) ---
     const scheduledCodes = currentYearResult.electionsScheduled || [];
     const activeStates = INDIAN_STATES.filter(s => scheduledCodes.includes(s.code));
 
     // Population in active election states
     const activePopulation = activeStates.reduce((sum, s) => sum + s.population, 0);
 
-    // 1 Polling Station per 1000 people approx
-    const pollingStations = Math.ceil(activePopulation / 1000);
+    // 1 Polling Station per 1200 people approx (ECI 2024 Norm)
+    const pollingStations = Math.ceil(activePopulation / 1200);
 
-    // EVMs: 1 set per station + 20% Reserve
-    const evmsUsed = Math.ceil(pollingStations * 1.2);
+    // EVMs: 1 set per station + 25% Reserve (VVPAT norms)
+    const evmsUsed = Math.ceil(pollingStations * 1.25);
 
-    // Civil Staff: ~5 per station (Presiding + 3 Polling + Peon) - Teachers/Bank Staff
+    // Civil Staff: 5 per station (Presiding + 3 Polling + 1 Support/Security) - Source: CEO Delhi
     const civilStaffDeployed = pollingStations * 5;
 
-    // State Police/Home Guards: ~2 per station (Static guard)
-    const statePoliceDeployed = pollingStations * 3;
+    // State Police/Home Guards: ~2 per station (Static guard) - Minimal baseline
+    const statePoliceDeployed = pollingStations * 2;
 
-    // Total Security = Central (from Sim) + State (calculated)
+    // Total Security = Central (CAPF from Sim) + State Police
     const totalSecurity = currentYearResult.securityPeakDemand + statePoliceDeployed;
 
     const metrics = [
         {
-            label: 'Governance Days',
+            label: t('metricGovDays'),
             value: currentYearResult.totalGovernanceDaysGained.toLocaleString(),
-            unit: 'Days Available',
+            unit: t('unitDays'),
             icon: TrendingUp,
             color: 'emerald',
         },
         {
-            label: 'Est. Savings',
+            label: t('metricSavings'),
             value: `${currentYearResult.cumulativeCostSavings < 0 ? '-' : ''}₹${(Math.abs(currentYearResult.cumulativeCostSavings) / 1000).toFixed(1)}k`,
-            unit: 'Crores INR',
+            unit: t('unitCrores'),
             icon: Zap,
             color: currentYearResult.cumulativeCostSavings >= 0 ? 'amber' : 'red',
         },
         {
-            label: 'Total Security',
+            label: t('metricSecurity'),
             value: (totalSecurity / 1000).toFixed(0) + 'k',
-            unit: 'CAPF + State Police',
+            unit: t('unitPersonnel'),
             icon: ShieldAlert,
             color: totalSecurity > 1000000 ? 'red' : 'blue',
         },
         {
-            label: 'EVM Units',
+            label: t('metricEVMs'),
             value: (evmsUsed / 100000).toFixed(1) + 'L',
-            unit: 'Active Units',
+            unit: t('unitUnits'),
             icon: Cpu,
             color: 'purple',
         },
         {
-            label: 'Election Staff',
+            label: t('metricStaff'),
             value: (civilStaffDeployed / 100000).toFixed(1) + 'L',
-            unit: 'Civil Officials',
+            unit: t('unitOfficials'),
             icon: Users,
             color: 'blue',
         },
         {
-            label: 'Active Polls',
+            label: t('metricActiveStates'),
             value: scheduledCodes.length,
-            unit: 'States / UTs',
+            unit: t('unitStates'),
             icon: MapPin,
             color: scheduledCodes.length > 5 ? 'red' : 'slate',
         },

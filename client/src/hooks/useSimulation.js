@@ -12,6 +12,12 @@ export function useSimulation() {
         evmReplacementCost: 10000,
         reelectionMode: 'random', // 'random' | 'custom'
         customReelections: [], // { stateCode: 'MH', year: 2032 }
+        testSimulation: {
+            active: false,
+            budgetCap: 50000, // ₹ Crores
+            securityCap: 1000000, // Personnel (10 Lakh)
+            staffCap: 5000000, // Personnel (50 Lakh)
+        }
     };
 
     // State

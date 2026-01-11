@@ -1,8 +1,11 @@
 
 import React from 'react';
 import { Play } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export default function DemoSection() {
+    const { t } = useLanguage();
+
     return (
         <section className="bg-white border-b border-slate-200 py-20 relative overflow-hidden">
             {/* Background Gradients & Grid */}
@@ -13,15 +16,15 @@ export default function DemoSection() {
 
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold uppercase tracking-wider mb-8 rounded-full">
                     <Play size={12} className="fill-current" />
-                    System Walkthrough
+                    {t('labelWalkthrough')}
                 </div>
 
                 <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
-                    See EKMAT in <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-orange-500">Action</span>
+                    {t('demoTitlePre')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-orange-500">{t('demoTitleHighlight')}</span>
                 </h2>
 
                 <p className="text-slate-600 max-w-2xl mx-auto mb-12 text-lg">
-                    Watch how the simulation engine predicts synchronization stability, financial impact, and security deployment logic in real-time.
+                    {t('demoDesc')}
                 </p>
 
                 {/* Video Container */}

@@ -2,14 +2,14 @@ import React from "react";
 import { Chart } from "react-google-charts";
 import { INDIAN_STATES, isStateSynchronized } from "../lib/simulationEngine";
 
-export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], onStateHover, onStateClick }) {
+export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], failedStates = [], onStateHover, onStateClick }) {
 
     // Format data for Google Charts
     // Header
     const data = [["State", "StatusValue", { role: "tooltip", type: "string", p: { html: true } }]];
 
     // FIX: ISO Code Mapping for Google Charts compatibility
-    // Internal Code -> Google/ISO 3166-2 Code
+    // Internal Code -> Google/ISO 3166-2 Code (IN-XX)
     const ISO_FIXES = {
         "OD": "OR", // Odisha
         "CG": "CT", // Chhattisgarh
@@ -17,20 +17,48 @@ export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], onSt
         "DD": "DN", // Dadra & Nagar Haveli
         "AN": "AN", // Andaman
         "LD": "LD", // Lakshadweep
-        "JK": "JK", // J&K
-        "LA": "LA", // Ladakh
+        "JK": "JK", // Jammu & Kashmir
+        "LA": "LA", // Ladakh !! IMPORTANT
         "TG": "TG", // Telangana
+        "AP": "AP",
+        "AR": "AR",
+        "AS": "AS",
+        "BR": "BR",
+        "GA": "GA",
+        "GJ": "GJ",
+        "HR": "HR",
+        "HP": "HP",
+        "JH": "JH",
+        "KA": "KA",
+        "KL": "KL",
+        "MP": "MP",
+        "MH": "MH",
+        "MN": "MN",
+        "ML": "ML",
+        "MZ": "MZ",
+        "NL": "NL",
+        "PB": "PB",
+        "RJ": "RJ",
+        "SK": "SK",
+        "TN": "TN",
+        "TR": "TR",
+        "UP": "UP",
+        "WB": "WB",
+        "DL": "DL",
+        "PY": "PY"
     };
 
     INDIAN_STATES.forEach(state => {
         // Determine status
         const isSynced = isStateSynchronized(state, year, baseYear);
         const isElecting = scheduledStates.includes(state.code);
+        const isFailed = failedStates.includes(state.code);
 
         // Value mapping for coloring
         // 0: Unsynchronized (Slate)
         // 1: Synchronized (Green)
         // 2: Election Active (Amber/Red)
+        // 3: Election FAILED (Start Red)
         let statusVal = 0;
         let statusText = "Unsynchronized Term";
 
@@ -41,6 +69,10 @@ export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], onSt
         if (isElecting) {
             statusVal = 2;
             statusText = "ELECTION ACTIVE THIS YEAR";
+        }
+        if (isFailed) {
+            statusVal = 3;
+            statusText = "ELECTION FAILED (Insufficient Resources)";
         }
 
         // Apply ISO Fix if exists, else use standard code
@@ -60,6 +92,7 @@ export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], onSt
             white-space: nowrap;
         ">
             <strong>${state.name}</strong>
+            ${isFailed ? '<br/><span style="color: #ef4444; font-size:10px; font-weight:bold;">FAILED</span>' : ''}
         </div>`;
 
         data.push([isoCode, statusVal, tooltip]);
@@ -71,8 +104,8 @@ export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], onSt
         displayMode: "regions",
         resolution: "provinces",
         colorAxis: {
-            values: [0, 1, 2],
-            colors: ["#cbd5e1", "#10b981", "#f59e0b"], // Slate, Emerald, Amber
+            values: [0, 1, 2, 3],
+            colors: ["#cbd5e1", "#10b981", "#f59e0b", "#ef4444"], // Slate, Emerald, Amber, Red
         },
         backgroundColor: "#f8fafc",
         datalessRegionColor: "#f1f5f9",
@@ -90,6 +123,8 @@ export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], onSt
                 height="100%"
                 data={data}
                 options={options}
+                chartVersion="51"
+                chartPackages={['geochart']}
                 chartEvents={[
                     {
                         eventName: "select",

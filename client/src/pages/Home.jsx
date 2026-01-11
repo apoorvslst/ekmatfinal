@@ -12,8 +12,11 @@ import { Database, Download, Calendar, X } from 'lucide-react';
 import clsx from 'clsx';
 import { INDIAN_STATES } from '../lib/simulationEngine';
 
+import { useLanguage } from '../contexts/LanguageContext';
+
 export default function Home() {
     const { scenario, results, updateScenario, resetScenario, triggerReelection } = useSimulation();
+    const { t, toggleLanguage, language } = useLanguage();
 
     // Local state for timeline
     const [currentYear, setCurrentYear] = useState(scenario.baseYear);
@@ -106,15 +109,25 @@ export default function Home() {
                         </div>
                         <div>
                             <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-700 to-indigo-500 font-serif tracking-tight">
-                                EKMAT Engine
+                                {t('title')}
                             </h1>
-                            <p className="text-[10px] text-slate-500 font-medium tracking-wider uppercase">EKakrit Matdata Anukaran Taknik</p>
+                            <p className="text-[10px] text-slate-500 font-medium tracking-wider uppercase">{t('tagline')}</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-4">
-                        <span className="text-xs font-medium px-3 py-1 bg-slate-100 rounded-none text-slate-600">v2.5.0 K-Logic</span>
+                        {/* Language Toggle */}
+                        <button
+                            onClick={toggleLanguage}
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 transition-colors border border-slate-200"
+                        >
+                            <span className={language === 'en' ? "text-indigo-600" : "text-slate-400"}>Eng</span>
+                            <span className="text-slate-300">|</span>
+                            <span className={language === 'hi' ? "text-indigo-600" : "text-slate-400"}>हिन्दी</span>
+                        </button>
+
+                        <span className="text-xs font-medium px-3 py-1 bg-slate-100 rounded-none text-slate-600">{t('version')}</span>
                         <button className="text-sm font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-2">
-                            <Download size={16} /> Export Report
+                            <Download size={16} /> {t('exportReport')}
                         </button>
                     </div>
                 </div>
@@ -146,12 +159,12 @@ export default function Home() {
                             {/* Map Container */}
                             <div className="bg-white shadow-lg border border-slate-200 overflow-hidden h-full flex flex-col">
                                 <div className="p-4 border-b border-slate-100 flex justify-between items-center shrink-0">
-                                    <h2 className="font-serif font-bold text-slate-800">Geospatial Synchronization</h2>
+                                    <h2 className="font-serif font-bold text-slate-800">{t('geoSync')}</h2>
                                     <span className={clsx(
                                         "px-2 py-0.5 text-xs font-bold uppercase",
                                         currentYearResult.isSyncYear ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"
                                     )}>
-                                        {currentYearResult.isSyncYear ? "General Election Year" : "Off-Cycle Year"}
+                                        {currentYearResult.isSyncYear ? t('genElectionYear') : t('offCycleYear')}
                                     </span>
                                 </div>
                                 <div className="p-2 flex-1 relative min-h-[400px]">
@@ -159,6 +172,7 @@ export default function Home() {
                                         year={currentYear}
                                         baseYear={scenario.baseYear}
                                         scheduledStates={currentYearResult.electionsScheduled}
+                                        failedStates={currentYearResult.failedElections || []}
                                         onStateClick={handleStateClick}
                                     />
                                     {/* Overlay for Selected State */}
@@ -166,7 +180,7 @@ export default function Home() {
                                         <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur border border-slate-200 p-4 shadow-xl max-w-xs animate-in slide-in-from-bottom-2 z-20">
                                             <div className="flex justify-between items-start mb-2">
                                                 <div>
-                                                    <p className="text-[10px] text-indigo-500 uppercase tracking-wide font-bold">Interactive Control</p>
+                                                    <p className="text-[10px] text-indigo-500 uppercase tracking-wide font-bold">{t('interactiveFocus')}</p>
                                                     <h3 className="text-xl font-bold text-slate-800 leading-tight">
                                                         {selectedState.name}
                                                     </h3>
@@ -176,7 +190,7 @@ export default function Home() {
 
                                             <div className="space-y-2 mt-3">
                                                 <div className="p-2 bg-slate-50 text-[10px] text-slate-500 rounded border border-slate-100">
-                                                    Status: {currentYearResult.electionsScheduled.includes(selectedState.code) ? "Election Active" : "Term Active"}
+                                                    {t('status')}: {currentYearResult.electionsScheduled.includes(selectedState.code) ? t('electionActive') : t('termActive')}
                                                 </div>
                                             </div>
                                         </div>

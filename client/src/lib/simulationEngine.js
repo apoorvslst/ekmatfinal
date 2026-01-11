@@ -3,40 +3,53 @@
  */
 
 export const INDIAN_STATES = [
-    { name: "Andhra Pradesh", code: "AP", id: "AP", seats: 175, currentTermEnd: 2029, avgElectionCost: 500, securitySensitivityIndex: 0.6, population: 49577103 },
-    { name: "Arunachal Pradesh", code: "AR", id: "AR", seats: 60, currentTermEnd: 2029, avgElectionCost: 100, securitySensitivityIndex: 0.4, population: 1383727 },
-    { name: "Assam", code: "AS", id: "AS", seats: 126, currentTermEnd: 2026, avgElectionCost: 300, securitySensitivityIndex: 0.7, population: 31205576 },
-    { name: "Bihar", code: "BR", id: "BR", seats: 243, currentTermEnd: 2030, avgElectionCost: 600, securitySensitivityIndex: 0.8, population: 104099452 },
-    { name: "Chhattisgarh", code: "CG", id: "CG", seats: 90, currentTermEnd: 2028, avgElectionCost: 250, securitySensitivityIndex: 0.9, population: 25545198 },
-    { name: "Goa", code: "GA", id: "GA", seats: 40, currentTermEnd: 2027, avgElectionCost: 50, securitySensitivityIndex: 0.2, population: 1458545 },
-    { name: "Gujarat", code: "GJ", id: "GJ", seats: 182, currentTermEnd: 2027, avgElectionCost: 450, securitySensitivityIndex: 0.4, population: 60439692 },
-    { name: "Haryana", code: "HR", id: "HR", seats: 90, currentTermEnd: 2029, avgElectionCost: 200, securitySensitivityIndex: 0.6, population: 25351462 },
-    { name: "Himachal Pradesh", code: "HP", id: "HP", seats: 68, currentTermEnd: 2028, avgElectionCost: 150, securitySensitivityIndex: 0.3, population: 6864602 },
-    { name: "Jharkhand", code: "JH", id: "JH", seats: 81, currentTermEnd: 2029, avgElectionCost: 250, securitySensitivityIndex: 0.9, population: 32988134 },
-    { name: "Karnataka", code: "KA", id: "KA", seats: 224, currentTermEnd: 2028, avgElectionCost: 550, securitySensitivityIndex: 0.5, population: 61095297 },
-    { name: "Kerala", code: "KL", id: "KL", seats: 140, currentTermEnd: 2026, avgElectionCost: 350, securitySensitivityIndex: 0.4, population: 33406061 },
-    { name: "Madhya Pradesh", code: "MP", id: "MP", seats: 230, currentTermEnd: 2028, avgElectionCost: 580, securitySensitivityIndex: 0.6, population: 72626809 },
-    { name: "Maharashtra", code: "MH", id: "MH", seats: 288, currentTermEnd: 2029, avgElectionCost: 800, securitySensitivityIndex: 0.7, population: 112374333 },
-    { name: "Manipur", code: "MN", id: "MN", seats: 60, currentTermEnd: 2027, avgElectionCost: 100, securitySensitivityIndex: 0.9, population: 2570390 },
-    { name: "Meghalaya", code: "ML", id: "ML", seats: 60, currentTermEnd: 2028, avgElectionCost: 80, securitySensitivityIndex: 0.5, population: 2966889 },
-    { name: "Mizoram", code: "MZ", id: "MZ", seats: 40, currentTermEnd: 2028, avgElectionCost: 60, securitySensitivityIndex: 0.3, population: 1097206 },
-    { name: "Nagaland", code: "NL", id: "NL", seats: 60, currentTermEnd: 2028, avgElectionCost: 80, securitySensitivityIndex: 0.8, population: 1978502 },
-    { name: "Odisha", code: "OD", id: "OD", seats: 147, currentTermEnd: 2029, avgElectionCost: 300, securitySensitivityIndex: 0.6, population: 41974218 },
-    { name: "Punjab", code: "PB", id: "PB", seats: 117, currentTermEnd: 2027, avgElectionCost: 280, securitySensitivityIndex: 0.5, population: 27743338 },
-    { name: "Rajasthan", code: "RJ", id: "RJ", seats: 200, currentTermEnd: 2028, avgElectionCost: 500, securitySensitivityIndex: 0.5, population: 68548437 },
-    { name: "Sikkim", code: "SK", id: "SK", seats: 32, currentTermEnd: 2029, avgElectionCost: 40, securitySensitivityIndex: 0.2, population: 610577 },
-    { name: "Tamil Nadu", code: "TN", id: "TN", seats: 234, currentTermEnd: 2026, avgElectionCost: 600, securitySensitivityIndex: 0.4, population: 72147030 },
-    { name: "Telangana", code: "TG", id: "TG", seats: 119, currentTermEnd: 2028, avgElectionCost: 350, securitySensitivityIndex: 0.5, population: 35003674 },
-    { name: "Tripura", code: "TR", id: "TR", seats: 60, currentTermEnd: 2028, avgElectionCost: 90, securitySensitivityIndex: 0.6, population: 3673917 },
-    { name: "Uttar Pradesh", code: "UP", id: "UP", seats: 403, currentTermEnd: 2027, avgElectionCost: 1200, securitySensitivityIndex: 0.8, population: 199812341 },
-    { name: "Uttarakhand", code: "UK", id: "UK", seats: 70, currentTermEnd: 2027, avgElectionCost: 150, securitySensitivityIndex: 0.4, population: 10086292 },
-    { name: "West Bengal", code: "WB", id: "WB", seats: 294, currentTermEnd: 2026, avgElectionCost: 700, securitySensitivityIndex: 0.8, population: 91276115 },
-    { name: "Delhi", code: "DL", id: "DL", seats: 70, currentTermEnd: 2030, avgElectionCost: 200, securitySensitivityIndex: 0.5, population: 16787941 },
-    { name: "Puducherry", code: "PY", id: "PY", seats: 30, currentTermEnd: 2026, avgElectionCost: 30, securitySensitivityIndex: 0.2, population: 1247953 },
-    { name: "Jammu and Kashmir", code: "JK", id: "JK", seats: 90, currentTermEnd: 2029, avgElectionCost: 350, securitySensitivityIndex: 0.9, population: 12267013 },
-    { name: "Ladakh", code: "LA", id: "LA", seats: 0, currentTermEnd: 2029, avgElectionCost: 10, securitySensitivityIndex: 0.5, population: 274289 },
-    { name: "Andaman and Nicobar Islands", code: "AN", id: "AN", seats: 0, currentTermEnd: 2029, avgElectionCost: 15, securitySensitivityIndex: 0.3, population: 380581 },
-    { name: "Lakshadweep", code: "LD", id: "LD", seats: 0, currentTermEnd: 2029, avgElectionCost: 5, securitySensitivityIndex: 0.1, population: 64473 },
+    // --- SOUTH ---
+    { name: "Andhra Pradesh", code: "AP", id: "AP", seats: 175, currentTermEnd: 2029, avgElectionCost: 450, securitySensitivityIndex: 0.6, population: 49577103 }, // Est. 2024
+    { name: "Karnataka", code: "KA", id: "KA", seats: 224, currentTermEnd: 2028, avgElectionCost: 511, securitySensitivityIndex: 0.5, population: 61095297 }, // Actual 2023 (ECI)
+    { name: "Kerala", code: "KL", id: "KL", seats: 140, currentTermEnd: 2026, avgElectionCost: 376, securitySensitivityIndex: 0.6, population: 33406061 }, // Est. 2021
+    { name: "Tamil Nadu", code: "TN", id: "TN", seats: 234, currentTermEnd: 2026, avgElectionCost: 390, securitySensitivityIndex: 0.4, population: 72147030 },
+    { name: "Telangana", code: "TG", id: "TG", seats: 119, currentTermEnd: 2028, avgElectionCost: 295, securitySensitivityIndex: 0.5, population: 35003674 },
+
+    // --- WEST ---
+    { name: "Goa", code: "GA", id: "GA", seats: 40, currentTermEnd: 2027, avgElectionCost: 27, securitySensitivityIndex: 0.3, population: 1458545 },
+    { name: "Gujarat", code: "GJ", id: "GJ", seats: 182, currentTermEnd: 2027, avgElectionCost: 286, securitySensitivityIndex: 0.4, population: 60439692 },
+    { name: "Maharashtra", code: "MH", id: "MH", seats: 288, currentTermEnd: 2029, avgElectionCost: 702, securitySensitivityIndex: 0.5, population: 112374333 },
+    { name: "Rajasthan", code: "RJ", id: "RJ", seats: 200, currentTermEnd: 2028, avgElectionCost: 507, securitySensitivityIndex: 0.6, population: 68548437 },
+
+    // --- NORTH ---
+    { name: "Delhi", code: "DL", id: "DL", seats: 70, currentTermEnd: 2025, avgElectionCost: 200, securitySensitivityIndex: 0.5, population: 16787941 },
+    { name: "Haryana", code: "HR", id: "HR", seats: 90, currentTermEnd: 2029, avgElectionCost: 256, securitySensitivityIndex: 0.6, population: 25351462 },
+    { name: "Himachal Pradesh", code: "HP", id: "HP", seats: 68, currentTermEnd: 2027, avgElectionCost: 93, securitySensitivityIndex: 0.4, population: 6864602 },
+    { name: "Jammu and Kashmir", code: "JK", id: "JK", seats: 90, currentTermEnd: 2029, avgElectionCost: 350, securitySensitivityIndex: 0.95, population: 12267013 }, // High Security Est
+    { name: "Ladakh", code: "LA", id: "LA", seats: 0, currentTermEnd: 2029, avgElectionCost: 15, securitySensitivityIndex: 0.6, population: 274289 },
+    { name: "Punjab", code: "PB", id: "PB", seats: 117, currentTermEnd: 2027, avgElectionCost: 280, securitySensitivityIndex: 0.6, population: 27743338 },
+    { name: "Uttar Pradesh", code: "UP", id: "UP", seats: 403, currentTermEnd: 2027, avgElectionCost: 1050, securitySensitivityIndex: 0.8, population: 199812341 },
+    { name: "Uttarakhand", code: "UK", id: "UK", seats: 70, currentTermEnd: 2027, avgElectionCost: 135, securitySensitivityIndex: 0.5, population: 10086292 },
+
+    // --- EAST ---
+    { name: "Bihar", code: "BR", id: "BR", seats: 243, currentTermEnd: 2025, avgElectionCost: 450, securitySensitivityIndex: 0.85, population: 104099452 },
+    { name: "Chhattisgarh", code: "CG", id: "CG", seats: 90, currentTermEnd: 2028, avgElectionCost: 360, securitySensitivityIndex: 0.85, population: 25545198 },
+    { name: "Jharkhand", code: "JH", id: "JH", seats: 81, currentTermEnd: 2029, avgElectionCost: 312, securitySensitivityIndex: 0.8, population: 32988134 },
+    { name: "Odisha", code: "OD", id: "OD", seats: 147, currentTermEnd: 2029, avgElectionCost: 223, securitySensitivityIndex: 0.5, population: 41974218 },
+    { name: "West Bengal", code: "WB", id: "WB", seats: 294, currentTermEnd: 2026, avgElectionCost: 755, securitySensitivityIndex: 0.85, population: 91276115 },
+    { name: "Sikkim", code: "SK", id: "SK", seats: 32, currentTermEnd: 2029, avgElectionCost: 14, securitySensitivityIndex: 0.3, population: 610577 },
+
+    // --- CENTRAL ---
+    { name: "Madhya Pradesh", code: "MP", id: "MP", seats: 230, currentTermEnd: 2028, avgElectionCost: 495, securitySensitivityIndex: 0.6, population: 72626809 },
+
+    // --- NORTH EAST ---
+    { name: "Arunachal Pradesh", code: "AR", id: "AR", seats: 60, currentTermEnd: 2029, avgElectionCost: 44, securitySensitivityIndex: 0.7, population: 1383727 }, // CSV: ~43.8 Cr
+    { name: "Assam", code: "AS", id: "AS", seats: 126, currentTermEnd: 2026, avgElectionCost: 255, securitySensitivityIndex: 0.7, population: 31205576 }, // CSV: ~254 Cr
+    { name: "Manipur", code: "MN", id: "MN", seats: 60, currentTermEnd: 2027, avgElectionCost: 142, securitySensitivityIndex: 0.95, population: 2570390 }, // CSV: ~141 Cr, Very High Sec Ratio
+    { name: "Meghalaya", code: "ML", id: "ML", seats: 60, currentTermEnd: 2028, avgElectionCost: 60, securitySensitivityIndex: 0.6, population: 2966889 }, // CSV: ~59.8 Cr
+    { name: "Mizoram", code: "MZ", id: "MZ", seats: 40, currentTermEnd: 2028, avgElectionCost: 25, securitySensitivityIndex: 0.5, population: 1097206 }, // CSV: ~24.3 Cr
+    { name: "Nagaland", code: "NL", id: "NL", seats: 60, currentTermEnd: 2028, avgElectionCost: 125, securitySensitivityIndex: 0.9, population: 1978502 }, // CSV: ~125 Cr
+    { name: "Tripura", code: "TR", id: "TR", seats: 60, currentTermEnd: 2028, avgElectionCost: 159, securitySensitivityIndex: 0.8, population: 3673917 }, // CSV: ~158.7 Cr
+
+    // --- UTs ---
+    { name: "Andaman and Nicobar Islands", code: "AN", id: "AN", seats: 0, currentTermEnd: 2029, avgElectionCost: 10, securitySensitivityIndex: 0.3, population: 380581 },
+    { name: "Lakshadweep", code: "LD", id: "LD", seats: 0, currentTermEnd: 2029, avgElectionCost: 5, securitySensitivityIndex: 0.2, population: 64473 },
+    { name: "Puducherry", code: "PY", id: "PY", seats: 30, currentTermEnd: 2026, avgElectionCost: 35, securitySensitivityIndex: 0.3, population: 1247953 },
 ];
 
 /**
@@ -176,75 +189,90 @@ export function runFullSimulation(scenario) {
 
         // --- LOGIC STEP 2: Calculate Metrics ---
 
+        // --- LOGIC STEP 2: Calculate Metrics (Based on Kovind HLC Formulas) ---
+
         // Governance Days Gained
         const isElectionYear = scheduledStates.length > 0;
         const isSyncYear = (currentYear - baseYear) % 5 === 0;
 
         let daysGained = 0;
         if (isSyncYear) {
-            // It's a general election year.
-            // Staggered: 180 days lost. Sync: 90 days lost. Gain: 90.
-            daysGained = 90;
+            daysGained = 90; // Sync: 90 days lost. Gain: 90 (vs 180).
         } else {
-            // It's an off-year.
             if (scheduledStates.length === 0) {
-                // No elections! 
-                // Staggered: 180 days lost. Sync: 0 lost. Gain: 180.
-                daysGained = 180;
+                daysGained = 180; // No elections! Gain: 180.
             } else {
-                // Mini elections happened (Collapse).
-                // Gain is reduced.
                 daysGained = 180 - (scheduledStates.length * 15); // Penalty for mini elections
             }
         }
 
-        // Cost Savings
-        // Baseline cost per state election: ~500 Cr? (Varies).
-        // Let's use avgElectionCost from data.
-        const electionCosts = scheduledStates.reduce((acc, code) => {
+        // --- HLC COST MODEL IMPLEMENTATION ---
+
+        let calculatedOpsCost = 0;
+        let simYearPollingStations = 0;
+
+        scheduledStates.forEach(code => {
             const s = INDIAN_STATES.find(st => st.code === code);
-            return acc + (s ? s.avgElectionCost : 0);
-        }, 0);
+            if (s) {
+                // 1. Polling Stations Needed (Cap 1200 voters per ECI 2024 rule)
+                // Using Population as approx for Electorate (conservative estimate)
+                const stations = Math.ceil(s.population / 1200);
+                simYearPollingStations += stations;
 
-        // Staggered Baseline: Assumes full cost + inflation
-        // Sync Savings: Shared logistics (EVMS, Security) reduce cost by ~30-40%.
-        // Plus, in off-years, cost is 0.
+                // 2. Operational Cost Per Station
+                // Derived from ECI Estimate of ₹7,951 Cr for 13.6L Stations
+                // Avg Ops Cost = ₹58,500 per station
+                calculatedOpsCost += (stations * 58500);
+            }
+        });
 
-        // We accumulate "Savings" relative to a baseline of "Traditional Chaos".
-        // Traditional Chaos Cost ~ 10,000 Cr / year avg total (Conservative estimate to show realistic payback).
-        const baselineAnnualCost = 10000;
-        let actualYearCost = electionCosts;
+        // Convert to Crores
+        let actualYearCost = calculatedOpsCost / 10000000;
 
         if (offset === 0) {
-            // INITIAL SETUP SPIKE:
-            // First synchronization requires massive CapEx for new EVMs/VVPATs (Double Deployment Capacity)
-            // and Security Infrastructure setup.
-            // This usually exceeds the baseline, causing negative savings (Investment phase).
-            // We estimate 5x the standard replacement cost for a full national reset.
-            const initialCapEx = scenario.evmReplacementCost * 5.0;
-            actualYearCost = actualYearCost + initialCapEx;
+            // INITIAL SETUP SPIKE: ECI 2029 Estimate
+            // "Rs 10,000 crore every 15 years for new EVMs"
+            const evmProcurementCost = 10000;
+            actualYearCost += evmProcurementCost;
         }
         else if (isSyncYear) {
-            actualYearCost = actualYearCost * 0.7; // Efficiency savings on recurring syncs
-            actualYearCost += scenario.evmReplacementCost / 5; // Maintenance / smaller replacement cycle
+            // In recurring Sync years, we save on Logistics Synergy
+            // Law Commission: 30% reduction in recurring expenditure
+            actualYearCost = actualYearCost * 0.7;
+            // Plus annual maintenance 10% of CapEx
+            actualYearCost += (10000 * 0.1);
         }
 
-        // Savings = Baseline (What we would have spent) - Actual (What we spent)
-        // This will now start deeply negative and recover over 2-4 years.
+        // Baseline: The "Cost per Vote" in 2024 was ~₹1,400 (CMS Data). 
+        // Total Electorate ~ 95 Cr. 
+        // Annualized Baseline Spend ~ ₹1.35 Lakh Cr / 5 Years = ~27,000 Cr / Year?
+        // Let's use the explicit CSV-derived baseline we had ~10,000 Cr for conservatism.
+        // Or better: Let's use the sum of all individual elections in a 5-year cycle (~1.2L Cr total).
+        const baselineAnnualCost = 24000; // ~1.2L Cr / 5 Years
+
         costSavings = baselineAnnualCost - actualYearCost;
 
 
-        // Security Peak Demand
-        // Sum of population/sensitivity of states going to polls simultaneously.
-        let totalSensitivity = 0;
+        // --- SECURITY DEMAND (HLC Standard) ---
+        // 1 Company (100 personnel) per 4 Stations in Sensitive Areas.
+        let requiredCoys = 0;
+
         scheduledStates.forEach(code => {
             const s = INDIAN_STATES.find(st => st.code === code);
-            totalSensitivity += (s.securitySensitivityIndex * s.seats); // Proxy for intensity
+            const stations = Math.ceil(s.population / 1200);
+
+            // Sensitivity Factor: 1.0 = High (1 Coy/4 Stns), 0.2 = Low (1 Coy/20 Stns)
+            // Base ratio: 1 Coy per 20 Stations (Normal)
+            // Adjusted: 20 / (Sensitivity * 5) ? 
+            // Let's use simpler: Total Intensity * Base
+
+            // High Sens (0.9) -> Needs 1 Coy per 5 stations.
+            // Low Sens (0.2) -> Needs 1 Coy per 25 stations.
+            const coysNeeded = stations / (25 - (s.securitySensitivityIndex * 20));
+            requiredCoys += coysNeeded;
         });
 
-        // Convert generic intensity to Personnel
-        // 1 Unit of Intensity ~ 500 CAPF personnel
-        securityLoad = totalSensitivity * 500 * (scenario.securityPhaseCount === 1 ? 1.5 : 1.0);
+        securityLoad = requiredCoys * 100; // Convert Coys to Personnel
 
 
         // --- LOGISTICS METRICS ---
@@ -256,6 +284,81 @@ export function runFullSimulation(scenario) {
         const activePollingStations = Math.ceil(activePopulation / 1000);
         const activeEVMs = Math.ceil(activePollingStations * 1.5); // 1.5 units per station (CU+BU+Spare)
         const activeStaff = activePollingStations * 5; // 5 personnel per station
+
+        // --- STRESS TEST SIMULATION (NEW) ---
+        let failedStateCodes = [];
+        const { testSimulation } = scenario;
+
+        if (testSimulation && testSimulation.active) {
+            // 1. Calculate Demands Per State
+            const stateDemands = scheduledStates.map(code => {
+                const s = INDIAN_STATES.find(st => st.code === code);
+                if (!s) return null;
+
+                // Security
+                const secDemand = s.securitySensitivityIndex * s.seats * 500 * (scenario.securityPhaseCount === 1 ? 1.5 : 1.0);
+                // Staff
+                const staffDemand = (s.population / 1000) * 5;
+                // Cost
+                let costDemand = s.avgElectionCost;
+                // Adjust cost if Sync Year (Efficiency)
+                if (isSyncYear && offset !== 0) costDemand *= 0.7;
+
+                return { code, secDemand, staffDemand, costDemand, sensitivity: s.securitySensitivityIndex };
+            }).filter(Boolean);
+
+            // 2. Aggregate & Check vs Caps
+            let currentSec = stateDemands.reduce((sum, s) => sum + s.secDemand, 0);
+            let currentStaff = stateDemands.reduce((sum, s) => sum + s.staffDemand, 0);
+            let currentCost = actualYearCost; // Approximate total cost use existing calc
+
+            // 3. Failure Logic: If Demands > Caps
+            const isSecFail = currentSec > testSimulation.securityCap;
+            const isStaffFail = currentStaff > testSimulation.staffCap;
+            const isCostFail = currentCost > testSimulation.budgetCap;
+
+            if (isSecFail || isStaffFail || isCostFail) {
+                // Strategy: Fail the "Most Expensive/Risky" states first to save resources for the rest?
+                // Or Fail Randomly? 
+                // "Sort by Sensitivity Descending" -> Fail the hardest ones first.
+                stateDemands.sort((a, b) => b.sensitivity - a.sensitivity);
+
+                stateDemands.forEach(sd => {
+                    let fail = false;
+                    // Check if *removing* this state helps? 
+                    // Simple heuristic: If we are in deficit, this state fails.
+                    // We assume we allocate to "Easiest" first. So "Hardest" are at end of allocation queue?
+                    // Actually, sorting by sensitivity Descending puts Hardest at 0.
+                    // If we allocate to [Last...First], satisfied.
+                    // If we allocate to [First...Last], satisfied?
+                    // Let's say we prioritize SAFETY. We secure Highly Sensitive first? 
+                    // If we secure Sensitive first, we run out for Safe states. 
+                    // Visual Result: Safe states fail.
+                    // If we prioritize SUCCESS COUNT. We secure Safe first. Sensitive fail.
+                    // I will prioritize SUCCESS COUNT (Fail High Risk).
+
+                    if (currentSec > testSimulation.securityCap) {
+                        currentSec -= sd.secDemand;
+                        fail = true;
+                        warnings.push(`FAILURE: ${sd.code} election failed due to Security shortage.`);
+                    }
+                    // Independent checks, can fail for multiple reasons
+                    if (currentStaff > testSimulation.staffCap) {
+                        currentStaff -= sd.staffDemand;
+                        fail = true;
+                        if (!failedStateCodes.includes(sd.code)) warnings.push(`FAILURE: ${sd.code} election failed due to Staff shortage.`);
+                    }
+                    // For Budget, it's global, but we attribute to big states
+                    if (currentCost > testSimulation.budgetCap) {
+                        currentCost -= sd.costDemand;
+                        fail = true;
+                        if (!failedStateCodes.includes(sd.code)) warnings.push(`FAILURE: ${sd.code} election failed due to Budget shortage.`);
+                    }
+
+                    if (fail) failedStateCodes.push(sd.code);
+                });
+            }
+        }
 
         // --- OUTPUT ---
         results.push({
@@ -271,7 +374,8 @@ export function runFullSimulation(scenario) {
             annualActualCost: Math.round(actualYearCost),
             annualBaselineCost: Math.round(baselineAnnualCost),
             evmUnits: activeEVMs,
-            pollStaff: activeStaff
+            pollStaff: activeStaff,
+            failedElections: failedStateCodes // NEW: List of failed state codes
         });
     }
 

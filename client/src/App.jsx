@@ -1,11 +1,16 @@
 import React, { useState, useRef } from 'react';
 import Home from './pages/Home';
 import LandingPage from './pages/Landing';
+import ImpactAnalysis from './pages/ImpactAnalysis';
 import DemoSection from './components/DemoSection';
 import ScrollReveal from './components/ScrollReveal';
 import Footer from './components/Footer';
 
+import { LanguageProvider } from './contexts/LanguageContext';
+
 function App() {
+  const [view, setView] = useState('main'); 
+
   const scrollToSimulation = () => {
     const element = document.getElementById('simulation');
     if (element) {
@@ -14,21 +19,34 @@ function App() {
   };
 
   return (
-    <div className="font-sans antialiased bg-slate-50">
-      <LandingPage onStart={scrollToSimulation} />
+    <LanguageProvider>
+      <div className="font-sans antialiased bg-slate-50">
 
-      <ScrollReveal>
-        <DemoSection />
-      </ScrollReveal>
+        {view === 'impact' ? (
+          <ImpactAnalysis onBack={() => setView('main')} />
+        ) : (
+          <>
+            <LandingPage
+              onStart={scrollToSimulation}
+              onImpact={() => setView('impact')}
+            />
 
-      <ScrollReveal>
-        <div id="simulation">
-          <Home />
-        </div>
-      </ScrollReveal>
+            <ScrollReveal>
+              <DemoSection />
+            </ScrollReveal>
 
-      <Footer />
-    </div>
+            <ScrollReveal>
+              <div id="simulation">
+                <Home />
+              </div>
+            </ScrollReveal>
+
+            <Footer />
+          </>
+        )}
+
+      </div>
+    </LanguageProvider>
   );
 }
 
