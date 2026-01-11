@@ -123,8 +123,6 @@ export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], fail
                 height="100%"
                 data={data}
                 options={options}
-                chartVersion="51"
-                chartPackages={['geochart']}
                 chartEvents={[
                     {
                         eventName: "select",

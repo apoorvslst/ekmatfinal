@@ -8,15 +8,23 @@ import ConstitutionalImpact from '../components/ConstitutionalImpact';
 import MetricsCards from '../components/MetricsCards';
 import TimelineSlider from '../components/TimelineSlider';
 import LokMitra from '../components/LokMitra';
-import { Database, Download, Calendar, X } from 'lucide-react';
+import DetailedStateAnalysis from '../components/DetailedStateAnalysis';
+import { Database, Download, Calendar, X, RotateCcw } from 'lucide-react';
 import clsx from 'clsx';
 import { INDIAN_STATES } from '../lib/simulationEngine';
 
 import { useLanguage } from '../contexts/LanguageContext';
 
+import { useRef } from 'react';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
+import autoTable from 'jspdf-autotable';
+
 export default function Home() {
     const { scenario, results, updateScenario, resetScenario, triggerReelection } = useSimulation();
     const { t, toggleLanguage, language } = useLanguage();
+    const reportRef = useRef(null);
+    const [isExporting, setIsExporting] = useState(false);
 
     // Local state for timeline
     const [currentYear, setCurrentYear] = useState(scenario.baseYear);
@@ -54,6 +62,88 @@ export default function Home() {
 
         document.addEventListener('mousemove', onMouseMove);
         document.addEventListener('mouseup', onMouseUp);
+    };
+
+    const handleExportPDF = async () => {
+        if (!reportRef.current) return;
+        setIsExporting(true);
+        try {
+            // STEP 1: Screenshot Dashboard
+            const canvas = await html2canvas(reportRef.current, {
+                scale: 1.5,
+                useCORS: true,
+                logging: false,
+                windowWidth: 1400
+            });
+            const imgData = canvas.toDataURL('image/png');
+
+            // STEP 2: PDF Generation
+            const pdf = new jsPDF({
+                orientation: 'p',
+                unit: 'pt',
+                format: 'a4'
+            });
+
+            const pageWidth = pdf.internal.pageSize.getWidth();
+            const pageHeight = pdf.internal.pageSize.getHeight();
+
+            // --- Page 1: Visuals ---
+            const imgHeight = (canvas.height * pageWidth) / canvas.width;
+            pdf.addImage(imgData, 'PNG', 0, 0, pageWidth, Math.min(imgHeight, pageHeight));
+
+            // --- Page 2: Text Data ---
+            pdf.addPage();
+
+            // Title
+            pdf.setFontSize(16);
+            pdf.setTextColor(40);
+            pdf.text("Detailed Simulation Data Report", 40, 50);
+
+            pdf.setFontSize(10);
+            pdf.setTextColor(100);
+            pdf.text(`Generated: ${new Date().toLocaleDateString()}`, 40, 65);
+
+            // Metrics Table
+            const currentRes = results.find(r => r.year === currentYear) || results[0];
+
+            autoTable(pdf, {
+                startY: 80,
+                head: [['Key Logistical Metric', 'Current Value']],
+                body: [
+                    ['Simulation Year', currentYear],
+                    ['Governance Days Gained', currentRes ? currentRes.totalGovernanceDaysGained : 0],
+                    ['Cum. Cost Savings', currentRes ? `Rs ${currentRes.cumulativeCostSavings.toFixed(1)} Cr` : 0],
+                    ['Security Peak Demand', currentRes ? `${currentRes.securityPeakDemand.toLocaleString()} Personnel` : 0],
+                ],
+                theme: 'striped',
+                headStyles: { fillColor: [79, 70, 229] }
+            });
+
+            // Detailed State Table
+            const stateData = INDIAN_STATES.map(s => ([
+                s.name,
+                s.seats,
+                (s.population / 1000000).toFixed(1) + "M",
+                `Rs ${((s.population / 1200) * 58500 / 10000000).toFixed(1)} Cr`
+            ]));
+
+            pdf.text("Projected State Estimates (2029)", 40, pdf.lastAutoTable.finalY + 30);
+
+            autoTable(pdf, {
+                startY: pdf.lastAutoTable.finalY + 40,
+                head: [['State', 'Seats', 'Pop', 'Est. Cost']],
+                body: stateData,
+                styles: { fontSize: 8 },
+                headStyles: { fillColor: [50, 50, 50] }
+            });
+
+            pdf.save(`EKMAT_Full_Report_${new Date().toISOString().split('T')[0]}.pdf`);
+
+        } catch (error) {
+            console.error("Export Failed", error);
+            alert("Export error.");
+        }
+        setIsExporting(false);
     };
 
     // Derive current year result
@@ -125,9 +215,14 @@ export default function Home() {
                             <span className={language === 'hi' ? "text-indigo-600" : "text-slate-400"}>हिन्दी</span>
                         </button>
 
-                        <span className="text-xs font-medium px-3 py-1 bg-slate-100 rounded-none text-slate-600">{t('version')}</span>
-                        <button className="text-sm font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-2">
-                            <Download size={16} /> {t('exportReport')}
+
+                        <button
+                            onClick={handleExportPDF}
+                            disabled={isExporting}
+                            className="text-sm font-medium text-indigo-600 hover:text-indigo-700 flex items-center gap-2 disabled:opacity-50"
+                        >
+                            {isExporting ? <RotateCcw className="animate-spin" size={16} /> : <Download size={16} />}
+                            {isExporting ? "Generating..." : t('exportReport')}
                         </button>
                     </div>
                 </div>
@@ -136,7 +231,8 @@ export default function Home() {
 
 
             {/* SIMULATION SECTION: Timeline Sticks only within this block */}
-            <div className="relative pb-12">
+            {/* SIMULATION SECTION: Timeline Sticks only within this block */}
+            <div className="relative pb-12" ref={reportRef}>
 
                 {/* 1. Timeline Control (Full Width, Sticky) */}
                 <div className="sticky top-16 z-40 w-full">
@@ -244,12 +340,12 @@ export default function Home() {
 
                     </div>
                 </div>
+                {/* 4. Detailed State Budget Simulation (New Section) */}
+                <div className="max-w-[1400px] mx-auto p-4 lg:p-6 border-t border-slate-200 mt-8">
+                    <DetailedStateAnalysis />
+                </div>
             </div>
 
-            {/* 4. Constitutional Impact Section (Outside Sticky Scope) */}
-            <div className="max-w-[1400px] mx-auto p-4 lg:p-6">
-                <ConstitutionalImpact />
-            </div>
 
             {/* SETTINGS FLOATING PANEL (Draggable) */}
             {
@@ -298,4 +394,3 @@ export default function Home() {
         </div >
     );
 }
-

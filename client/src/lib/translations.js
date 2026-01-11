@@ -106,7 +106,7 @@ export const translations = {
         // Footer
         brandDesc: "Empowering democracy through data-driven simulations.",
         quickLinks: "Quick Links",
-        documentation: "Documentation",
+        documentation: "Simulation Criteria",
         apiStatus: "API Status",
         researchPaper: "Research Paper",
         dataSource: "Data Source",

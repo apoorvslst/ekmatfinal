@@ -2,7 +2,7 @@ import React from 'react';
 import { Github, Database, FileText, Globe, Mail, Shield } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
     const { t } = useLanguage();
 
     return (
@@ -16,8 +16,8 @@ export default function Footer() {
                             {t('footerDesc')}
                         </p>
                         <div className="flex gap-4 pt-2">
-                            <a href="#" className="hover:text-white transition-colors"><Github size={20} /></a>
-                            <a href="#" className="hover:text-white transition-colors"><Mail size={20} /></a>
+                            <a href="https://github.com/devGP7" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors"><Github size={20} /></a>
+                            <a href="mailto:gauravpatil232005@gmail.com" className="hover:text-white transition-colors"><Mail size={20} /></a>
                         </div>
                     </div>
 
@@ -26,9 +26,36 @@ export default function Footer() {
                         <h4 className="font-bold text-white mb-4 uppercase text-xs tracking-wider">{t('headingProject')}</h4>
                         <ul className="space-y-2 text-sm">
                             <li><a href="#" className="hover:text-indigo-400 transition-colors">{t('linkMethodology')}</a></li>
-                            <li><a href="#" className="hover:text-indigo-400 transition-colors">{t('linkSimLogic')}</a></li>
-                            <li><a href="#" className="hover:text-indigo-400 transition-colors">{t('documentation')}</a></li>
-                            <li><a href="#" className="hover:text-indigo-400 transition-colors">{t('linkSource')}</a></li>
+                            <li>
+                                <a
+                                    href="https://github.com/devGP7/h4final/blob/main/README.md"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-indigo-400 transition-colors text-left"
+                                >
+                                    {t('linkSimLogic')}
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://drive.google.com/file/d/1FPnDbK6kiMBvuJSstZ-L-BFngyb7Hh_q/view?usp=sharing"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-indigo-400 transition-colors"
+                                >
+                                    {t('documentation')}
+                                </a>
+                            </li>
+                            <li>
+                                <a
+                                    href="https://github.com/devGP7/h4final"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hover:text-indigo-400 transition-colors"
+                                >
+                                    {t('linkSource')}
+                                </a>
+                            </li>
                         </ul>
                     </div>
 
