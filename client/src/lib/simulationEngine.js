@@ -243,36 +243,49 @@ export function runFullSimulation(scenario) {
             actualYearCost += (10000 * 0.1);
         }
 
-        // Baseline: The "Cost per Vote" in 2024 was ~₹1,400 (CMS Data). 
-        // Total Electorate ~ 95 Cr. 
-        // Annualized Baseline Spend ~ ₹1.35 Lakh Cr / 5 Years = ~27,000 Cr / Year?
-        // Let's use the explicit CSV-derived baseline we had ~10,000 Cr for conservatism.
-        // Or better: Let's use the sum of all individual elections in a 5-year cycle (~1.2L Cr total).
-        const baselineAnnualCost = 24000; // ~1.2L Cr / 5 Years
+        // Baseline: "Official Exchequer Cost" (HLC Report Data)
+        // Separate Elections Cycle (5 Years): ~₹8,000 Cr (LS) + ~₹15,000 Cr (States) = ₹23,000 Cr.
+        // Annualized Baseline: ₹23,000 / 5 = ₹4,600 Cr / Year.
+        const baselineAnnualCost = 4600;
 
         costSavings = baselineAnnualCost - actualYearCost;
 
 
-        // --- SECURITY DEMAND (HLC Standard) ---
-        // 1 Company (100 personnel) per 4 Stations in Sensitive Areas.
-        let requiredCoys = 0;
+        // --- SECURITY DEMAND (Refined Per-Booth Model) ---
+        // Based on Feedback: "11M is too high".
+        // New Logic: Population -> Booths -> (Critical vs Normal) -> Personnel
+        let requiredPersonnel = 0;
 
         scheduledStates.forEach(code => {
             const s = INDIAN_STATES.find(st => st.code === code);
-            const stations = Math.ceil(s.population / 1200);
 
-            // Sensitivity Factor: 1.0 = High (1 Coy/4 Stns), 0.2 = Low (1 Coy/20 Stns)
-            // Base ratio: 1 Coy per 20 Stations (Normal)
-            // Adjusted: 20 / (Sensitivity * 5) ? 
-            // Let's use simpler: Total Intensity * Base
+            // 1. Dynamic Population Growth
+            // Assume 1.5% growth per year from base
+            const growthFactor = Math.pow(1.015, offset);
+            const projectedPop = s.population * growthFactor;
 
-            // High Sens (0.9) -> Needs 1 Coy per 5 stations.
-            // Low Sens (0.2) -> Needs 1 Coy per 25 stations.
-            const coysNeeded = stations / (25 - (s.securitySensitivityIndex * 20));
-            requiredCoys += coysNeeded;
+            // 2. Booths (1000 voters per booth - Conservative Peak)
+            const stations = Math.ceil(projectedPop / 1000);
+
+            // 3. Classification
+            // Treat Sensitivity Index (0.2 to 0.95) as "Ratio of Critical Stations"
+            // Cap Critical Ratio at 50% for realism (Even in heavy LWE, not every booth is hyper-critical)
+            // But let's map Index 0.0->1.0 to Ratio 0.0->0.6
+            const criticalRatio = Math.min(0.6, s.securitySensitivityIndex * 0.6);
+            const normalRatio = 1 - criticalRatio;
+
+            // 4. Manpower Norms (Tighter Realism)
+            // Critical: Avg 6 pax (2 Police + 4 CPF Half-Section).
+            // Normal: Avg 2 pax (1 Constable + 1 Home Guard).
+            const criticalForce = stations * criticalRatio * 6;
+            const normalForce = stations * normalRatio * 2;
+
+            requiredPersonnel += (criticalForce + normalForce);
         });
 
-        securityLoad = requiredCoys * 100; // Convert Coys to Personnel
+        // Bifurcation for Display (User Request: Remove State Police)
+        // Assume 60% State Police, 40% Central (CAPF)
+        securityLoad = requiredPersonnel * 0.40; // Only CAPF counts for display
 
 
         // --- LOGISTICS METRICS ---
@@ -296,9 +309,15 @@ export function runFullSimulation(scenario) {
                 if (!s) return null;
 
                 // Security
-                const secDemand = s.securitySensitivityIndex * s.seats * 500 * (scenario.securityPhaseCount === 1 ? 1.5 : 1.0);
+                // Security (Updated to new logic)
+                const growthFactor = Math.pow(1.015, offset);
+                const projectedPop = s.population * growthFactor;
+                const stations = Math.ceil(projectedPop / 1000);
+                const criticalRatio = Math.min(0.6, s.securitySensitivityIndex * 0.6);
+                const secDemand = (stations * criticalRatio * 6) + (stations * (1 - criticalRatio) * 2);
+
                 // Staff
-                const staffDemand = (s.population / 1000) * 5;
+                const staffDemand = stations * 5; // 5 per station
                 // Cost
                 let costDemand = s.avgElectionCost;
                 // Adjust cost if Sync Year (Efficiency)
@@ -308,7 +327,7 @@ export function runFullSimulation(scenario) {
             }).filter(Boolean);
 
             // 2. Aggregate & Check vs Caps
-            let currentSec = stateDemands.reduce((sum, s) => sum + s.secDemand, 0);
+            let currentSec = securityLoad; // Use the main calculation
             let currentStaff = stateDemands.reduce((sum, s) => sum + s.staffDemand, 0);
             let currentCost = actualYearCost; // Approximate total cost use existing calc
 

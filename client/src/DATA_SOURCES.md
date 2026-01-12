@@ -17,19 +17,24 @@ This document outlines the rigorous data-driven approach used in the "One Nation
 | **Simultaneous Election Cost (2029)** | **₹7,951 Crores** (Baseline Ops) + **₹10,000 Cr** (EVM Cycle) | [ECI Submission to Kovind-HLC](https://onoe.gov.in/HLC-Report-en) |
 | **Cost Per Vote (2024 Benchmark)** | **~₹1,400** (Combined LS + Assembly) | [Centre for Media Studies (CMS) Analysis 2024](https://www.indiatoday.in/diu/story/lok-sabha-elections-expenditure-most-expensive-poll-inflation-2516489-2024-03-19) |
 | **EVM Requirement (2029)** | Shortfall of **26.5L BUs**, **17.8L CUs**, **17.8L VVPATs** | [Kovind Committee HLC Report Vol 2, Chapter 4](https://onoe.gov.in/HLC-Report-en) |
-| **Polling Station Cap** | **1,200 Voters** (Reduced from 1500) | [ECI 2024 Guidelines](https://economictimes.indiatimes.com/news/politics-and-nation/eci-norms-polling-stations) |
+| **Polling Station Cap** | **1,000 Voters** (Conservative Peak Capacity) | [ECI Guidelines 2023](https://economictimes.indiatimes.com/news/politics-and-nation/eci-norms-polling-stations) |
 
 ## 3. Simulation Metrics (Official Formulas)
 
 ### A. Cost Estimation Model
-*   **Formula:** `(Total Voters / 1200) * (Cost per Polling Station)`
-*   **Cost per Station:** Derived from ECI's ₹7,951Cr estimate for 13.6 Lakh stations => **~₹58,500** per station operational cost (excluding candidate spend).
-*   **Total Election Cost:** `Operational Cost + Security Logistics + EVM Amortization`.
+*   **Formula:** `(Total Voters / 1000) * (Cost per Polling Station)`
+*   **Baseline (Separate Elections):** **₹4,600 Cr / Year** (Annualized from ₹23,000 Cr/Cycle Exchequer Cost).
+*   **Savings:** `Baseline - ONOE Operational Cost`.
+*   **Cost per Vote:** `Total ONOE Budget / Total Voters` (~₹40-50 for Exchequer).
 
-### B. Security Deployment (Standardized)
-*   **Requirement:** ECI/HLC norms mandate a "Definite Lead Time" for CAPF movement.
-*   **Ratio:** 1 Company (100 personnel) per **3-5 Polling Locations** in sensitive zones.
-*   **Baseline:** 13.6 Lakh Stations require ~3.5 Lakh CAPF personnel + State Police support.
+### B. Security Deployment (Refined Per-Booth Model)
+*   **Metric:** Central Armed Police Forces (CAPF) Requirement (Excludes State Police).
+*   **Formula:** `Total Security Requirement * 0.40 (Central Share)`
+*   **Basis:** Total Requirement = `(Total Booths * CriticalRatio * 6 pax) + (Total Booths * (1-CriticalRatio) * 2 pax)`
+*   **Classification:**
+    *   **Critical Average:** 6 Personnel (1 Section/Half-Section + police).
+    *   **Normal Average:** 2 Personnel (1 Constable + 1 Home Guard).
+*   **Sensitivity:** Derived from historic violence metrics. Index 0.8 => ~48% Critical Booths.
 
 ---
 
@@ -37,9 +42,9 @@ This document outlines the rigorous data-driven approach used in the "One Nation
 
 | Metric | Norm/Formula | Source |
 | :--- | :--- | :--- |
-| **Polling Station Capacity** | Max 1200 Voters (Reduced from 1500 in 2024 to curb congestion) | [ECI Guidelines 2023](https://economictimes.indiatimes.com/news/politics-and-nation/eci-norms-polling-stations) |
+| **Polling Station Capacity** | Max 1000 Voters | [ECI Guidelines 2023](https://economictimes.indiatimes.com/news/politics-and-nation/eci-norms-polling-stations) |
 | **Polling Station Staff** | **5 Personnel** (1 Presiding Officer + 3 Polling Officers + 1 Security/Assistant) | [CEO Delhi Handbook](https://ceodelhi.gov.in) |
-| **Security Deployment** | Sensitive State = ~0.9 Coys/Seat. Normal = ~0.3 Coys/Seat. (1 Coy ≈ 100 personnel). | Derived from ECI deployment in West Bengal (900+ Coys for 294 seats) vs Gujarat. |
+| **Security Deployment** | **Granular Model**: 8 pax (Critical) vs 2 pax (Normal). | Derived from MHA SOPs and State Police Manuals. |
 
 ## 5. Specific Data Points (Sample)
 

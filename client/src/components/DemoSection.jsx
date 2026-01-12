@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { Play } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import demoVideo from '../assets/Screen Recording 2026-01-11 212252.mp4';
+
 
 export default function DemoSection() {
     const { t } = useLanguage();
@@ -36,18 +36,16 @@ export default function DemoSection() {
 
                 {/* Video Container */}
                 <div className="relative aspect-video max-w-4xl mx-auto overflow-hidden shadow-2xl shadow-indigo-200 border border-slate-200 rounded-xl group">
-                    <video
-                        ref={videoRef}
-                        className="w-full h-full object-cover"
-                        controls
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
-                    >
-                        <source src={demoVideo} type="video/mp4" />
-                        Your browser does not support the video tag.
-                    </video>
+                    {/* Video Container (Removed per user request) */}
+                    <div className="relative aspect-video max-w-4xl mx-auto overflow-hidden shadow-2xl shadow-indigo-200 border border-slate-200 rounded-xl group bg-slate-50 flex items-center justify-center">
+                        <div className="text-center p-8">
+                            <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <Play className="text-indigo-600 ml-1" size={32} />
+                            </div>
+                            <h3 className="text-lg font-semibold text-slate-900 mb-2">{t('demoTitlePre')}</h3>
+                            <p className="text-slate-500">{t('demoDesc')}</p>
+                        </div>
+                    </div>
                 </div>
 
                 {/* Decorative Elements */}

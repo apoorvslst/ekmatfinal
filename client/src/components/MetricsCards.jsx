@@ -45,20 +45,17 @@ export default function MetricsCards({ currentYearResult }) {
     // Population in active election states
     const activePopulation = activeStates.reduce((sum, s) => sum + s.population, 0);
 
-    // 1 Polling Station per 1200 people approx (ECI 2024 Norm)
-    const pollingStations = Math.ceil(activePopulation / 1200);
+    // 1 Polling Station per 1000 people (Conservative Peak)
+    const pollingStations = Math.ceil(activePopulation / 1000);
 
     // EVMs: 1 set per station + 25% Reserve (VVPAT norms)
     const evmsUsed = Math.ceil(pollingStations * 1.25);
 
-    // Civil Staff: 5 per station (Presiding + 3 Polling + 1 Support/Security) - Source: CEO Delhi
+    // Civil Staff: 5 per station (Presiding + 3 Polling + 1 Support)
     const civilStaffDeployed = pollingStations * 5;
 
-    // State Police/Home Guards: ~2 per station (Static guard) - Minimal baseline
-    const statePoliceDeployed = pollingStations * 2;
-
-    // Total Security = Central (CAPF from Sim) + State Police
-    const totalSecurity = currentYearResult.securityPeakDemand + statePoliceDeployed;
+    // Total Security: From Simulation Engine (Already includes State Police + CAPF)
+    const totalSecurity = currentYearResult.securityPeakDemand;
 
     const metrics = [
         {
@@ -69,7 +66,7 @@ export default function MetricsCards({ currentYearResult }) {
             color: 'emerald',
         },
         {
-            label: t('metricSavings'),
+            label: t('metricSavings') || 'Exchequer Savings',
             value: `${currentYearResult.cumulativeCostSavings < 0 ? '-' : ''}₹${(Math.abs(currentYearResult.cumulativeCostSavings) / 1000).toFixed(1)}k`,
             unit: t('unitCrores'),
             icon: Zap,
@@ -77,7 +74,7 @@ export default function MetricsCards({ currentYearResult }) {
         },
         {
             label: t('metricSecurity'),
-            value: (totalSecurity / 1000).toFixed(0) + 'k',
+            value: (totalSecurity / 100000).toFixed(1) + ' L',
             unit: t('unitPersonnel'),
             icon: ShieldAlert,
             color: totalSecurity > 1000000 ? 'red' : 'blue',

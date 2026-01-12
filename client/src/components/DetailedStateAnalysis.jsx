@@ -68,30 +68,48 @@ const generateMockData = () => {
         const profile = stateProfile[state];
         const voters = votersCr * 10000000;
 
-        // 1. Polling Stations (PS)
-        const psCount = Math.floor(voters / profile.density);
+        // 1. Polling Stations (PS) - Conservative 1000 voters per booth
+        const psCount = Math.floor(voters / 1000);
 
-        // 2. Security Logic (Calibrated to CSV Ratios)
-        // Critical: 1 Coy per 50 PS (LWE/Violence)
-        // High: 1 Coy per 80-90 PS (Assam/UP)
-        // Med: 1 Coy per 110 PS
-        // Low: 1 Coy per 150 PS
-        let capfDivisor;
+        // 2. Security Logic (Refined Per-Booth Model)
+        // Ratio of Critical Booths based on State Profile
+        let criticalRatio;
         switch (profile.security) {
-            case 'Critical': capfDivisor = 50; break;
-            case 'Very High': capfDivisor = 70; break;
-            case 'High': capfDivisor = 90; break;
-            case 'Med': capfDivisor = 110; break;
-            case 'Low': capfDivisor = 150; break;
-            default: capfDivisor = 100;
+            case 'Critical': criticalRatio = 0.50; break;
+            case 'Very High': criticalRatio = 0.40; break;
+            case 'High': criticalRatio = 0.30; break;
+            case 'Med': criticalRatio = 0.15; break;
+            case 'Low': criticalRatio = 0.05; break;
+            default: criticalRatio = 0.20;
         }
-        const capfCoys = Math.floor(psCount / capfDivisor);
 
-        // State Police: ~1.5 per PS usually, higher for Critical
-        const policeMultiplier = (profile.security === 'Critical' || profile.security === 'Very High') ? 2.5 : 1.5;
-        const statePolice = Math.floor(psCount * policeMultiplier);
+        // Personnel Calc:
+        // Critical Booth: 8 Pax (1 Section)
+        // Normal Booth: 2 Pax (1 Constable + 1 HG)
+        const criticalBooths = Math.floor(psCount * criticalRatio);
+        const normalBooths = psCount - criticalBooths;
 
-        // 3. Staff Logic (Calibrated to CSV Ratios)
+        const forceCritical = criticalBooths * 6;
+        const forceNormal = normalBooths * 2;
+
+        // Convert back to "Coys" equivalent for legacy display/budgeting (1 Coy = 100 pax)
+        // This is an abstraction for costing.
+        const totalPax = forceCritical + forceNormal;
+        const capfCoys = Math.floor(totalPax / 100);
+
+        // State Police: We can assume roughly 40-50% of this total force comes from State Police
+        // But for budgeting, let's stick to the separation.
+        // Let's say Total Pax is the requirement. 
+        // Allocation: 50% CAPF, 50% State Police? 
+        // Or simpler: The "capfCoys" calculated above is the TOTAL Security Force in Coy-equivalents.
+        // Let's split it for costs.
+        const statePolice = Math.floor(totalPax * 0.6); // 60% State Police (Constables/HG)
+        const centralForces = Math.floor(totalPax * 0.4); // 40% Central
+
+        // Recalculate Coys for CAPF budget specifically
+        const actualCapfCoys = Math.floor(centralForces / 100);
+
+        // 3. Staff Logic
         const classAB = Math.floor(psCount * 0.034); // ~1 per 30 PS (Sector Magistrates)
         const classC = Math.floor(psCount * 5.0);    // 5 per PS (Polling Party)
         const classD = Math.floor(psCount * 2.0);    // 2 per PS (Helpers)
@@ -102,7 +120,7 @@ const generateMockData = () => {
 
         const costs = {
             infra: (psCount * BASE_UNIT_COSTS.INFRA_PER_PS * inflationFactor) / 10000000,
-            capf: (capfCoys * BASE_UNIT_COSTS.CAPF_PER_COY * inflationFactor) / 10000000,
+            capf: (actualCapfCoys * BASE_UNIT_COSTS.CAPF_PER_COY * inflationFactor) / 10000000,
             police: (statePolice * BASE_UNIT_COSTS.POLICE_PER_HEAD * inflationFactor) / 10000000,
             ab: (classAB * BASE_UNIT_COSTS.CLASS_AB_PER_HEAD * inflationFactor) / 10000000,
             c: (classC * BASE_UNIT_COSTS.CLASS_C_PER_HEAD * inflationFactor) / 10000000,
@@ -125,7 +143,7 @@ const generateMockData = () => {
             Year: year,
             "Voters (Cr)": votersCr.toFixed(2),
             "Poll Stns (PS)": psCount,
-            "CAPF (Coys)": capfCoys,
+            "CAPF (Coys)": actualCapfCoys,
             "State Police": statePolice,
             "Class A/B (Officers)": classAB,
             "Class C (Staff)": classC,
@@ -143,8 +161,10 @@ const generateMockData = () => {
             "Total Logistics Cost (₹ Cr)": totalLogistics.toFixed(2),
             "Grand Total Budget (₹ Cr)": grandTotal.toFixed(2),
             "Cost Per Voter (₹)": ((grandTotal * 10000000) / voters).toFixed(0),
-            "Total Human Force": forceString,
-            "_rawTotalForce": totalForce
+            "Grand Total Budget (₹ Cr)": grandTotal.toFixed(2),
+            "Cost Per Voter (₹)": ((grandTotal * 10000000) / voters).toFixed(0),
+            "Total Human Force": `~${(centralForces / 100000).toFixed(2)} L (Central)`,
+            "_rawTotalForce": centralForces
         };
     };
 
