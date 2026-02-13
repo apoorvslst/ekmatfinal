@@ -35,17 +35,16 @@ export default function DemoSection() {
                 </p>
 
                 {/* Video Container */}
-                <div className="relative aspect-video max-w-4xl mx-auto overflow-hidden shadow-2xl shadow-indigo-200 border border-slate-200 rounded-xl group">
-                    {/* Video Container (Removed per user request) */}
-                    <div className="relative aspect-video max-w-4xl mx-auto overflow-hidden shadow-2xl shadow-indigo-200 border border-slate-200 rounded-xl group bg-slate-50 flex items-center justify-center">
-                        <div className="text-center p-8">
-                            <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                                <Play className="text-indigo-600 ml-1" size={32} />
-                            </div>
-                            <h3 className="text-lg font-semibold text-slate-900 mb-2">{t('demoTitlePre')}</h3>
-                            <p className="text-slate-500">{t('demoDesc')}</p>
-                        </div>
-                    </div>
+                <div className="relative aspect-video max-w-4xl mx-auto overflow-hidden shadow-2xl shadow-indigo-100 border-4 border-white rounded-2xl group bg-slate-900">
+                    <iframe
+                        className="w-full h-full"
+                        src="https://www.youtube.com/embed/8-0SL6zFL7s?si=sT2dodFQ4NC_dHGD&rel=0"
+                        title="YouTube video player"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerPolicy="strict-origin-when-cross-origin"
+                        allowFullScreen
+                    ></iframe>
                 </div>
 
                 {/* Decorative Elements */}
