@@ -10,7 +10,7 @@ export default function TimelineSlider({ year, minYear, maxYear, onChange, isPla
             <button
                 onClick={onTogglePlay}
                 className={`
-          w-8 h-8 flex items-center justify-center transition-all rounded-full
+          w-10 h-10 flex items-center justify-center transition-all rounded-full
           ${isPlaying
                         ? 'bg-amber-100 text-amber-600 hover:bg-amber-200'
                         : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm shadow-indigo-200'}
@@ -70,7 +70,7 @@ export default function TimelineSlider({ year, minYear, maxYear, onChange, isPla
             {/* Sandwich / Settings Button */}
             <button
                 onClick={onOpenSettings}
-                className="w-8 h-8 flex items-center justify-center bg-slate-50 text-slate-500 hover:bg-slate-100 border border-slate-200 transition-colors rounded hover:text-indigo-600"
+                className="w-10 h-10 flex items-center justify-center bg-slate-50 text-slate-500 hover:bg-slate-100 border border-slate-200 transition-colors rounded hover:text-indigo-600"
                 title="Configure Simulation Parameters"
             >
                 <Menu size={16} />

@@ -2,7 +2,7 @@ import React from "react";
 import { Chart } from "react-google-charts";
 import { INDIAN_STATES, isStateSynchronized } from "../lib/simulationEngine";
 
-export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], failedStates = [], onStateHover, onStateClick }) {
+export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], failedStates = [], onStateClick }) {
 
     // Format data for Google Charts
     // Header
@@ -60,19 +60,15 @@ export default function IndiaMapSVG({ year, baseYear, scheduledStates = [], fail
         // 2: Election Active (Amber/Red)
         // 3: Election FAILED (Start Red)
         let statusVal = 0;
-        let statusText = "Unsynchronized Term";
 
         if (isSynced) {
             statusVal = 1;
-            statusText = "Synchronized Term";
         }
         if (isElecting) {
             statusVal = 2;
-            statusText = "ELECTION ACTIVE THIS YEAR";
         }
         if (isFailed) {
             statusVal = 3;
-            statusText = "ELECTION FAILED (Insufficient Resources)";
         }
 
         // Apply ISO Fix if exists, else use standard code

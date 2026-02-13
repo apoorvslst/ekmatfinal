@@ -27,14 +27,7 @@ const gdpData = [
     { year: 'Elec Yr', nonSync: 6.0, onoe: 8.2, diff: 2.2 },
 ];
 
-const inflationData = [
-    { year: '2019', actual: 4.8, ideal: 4.0 },
-    { year: '2020', actual: 6.2, ideal: 4.0 },
-    { year: '2021', actual: 5.5, ideal: 4.0 },
-    { year: '2022', actual: 6.7, ideal: 4.0 },
-    { year: '2023', actual: 5.4, ideal: 4.0 },
-    { year: '2024 (E)', actual: 5.1, ideal: 4.0 },
-];
+
 
 // Investment: Comparative Capital Formation
 const investmentComparison = [
@@ -45,15 +38,7 @@ const investmentComparison = [
     { phase: 'Year 5', Current: 60, ONOE: 98 }, // Election uncertainty
 ];
 
-const crimeData = [
-    { year: '2016', val: 92 },
-    { year: '2017 (Elec)', val: 125 },
-    { year: '2018', val: 94 },
-    { year: '2019 (Elec)', val: 140 },
-    { year: '2020', val: 96 },
-    { year: '2021', val: 99 },
-    { year: '2022 (Elec)', val: 130 },
-];
+
 
 const deficitData = [
     { year: 'Y1', current: 3.5, onoe: 3.5 },

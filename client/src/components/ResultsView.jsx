@@ -20,7 +20,7 @@ const ResultsView = ({ results, loading }) => {
                 setAiAnswer(res.data.answer);
                 setAiLoading(false);
             })
-            .catch(err => {
+            .catch(() => {
                 setAiAnswer("Error reaching AI service.");
                 setAiLoading(false);
             });

@@ -38,7 +38,8 @@ export default function Home() {
     // Set initial position on mount
     useEffect(() => {
         if (typeof window !== 'undefined') {
-            setPanelPos({ x: window.innerWidth - 350, y: 100 });
+            const width = window.innerWidth;
+            setTimeout(() => setPanelPos({ x: width - 350, y: 100 }), 0);
         }
     }, []);
 
@@ -137,11 +138,12 @@ export default function Home() {
                 headStyles: { fillColor: [50, 50, 50] }
             });
 
-            pdf.save(`EKMAT_Full_Report_${new Date().toISOString().split('T')[0]}.pdf`);
+            const dateStr = new Date().toISOString().split('T')[0];
+            pdf.save(`EKMAT_Full_Report_${dateStr}.pdf`);
 
         } catch (error) {
-            console.error("Export Failed", error);
-            alert("Export error.");
+            console.error("Export Failed Details:", error);
+            alert(`Export failed: ${error.message || "Unknown error"}`);
         }
         setIsExporting(false);
     };
@@ -167,13 +169,17 @@ export default function Home() {
     }, [isPlaying, scenario.baseYear]);
 
     // Sync year if baseYear changes
+    // Sync year if baseYear changes
     useEffect(() => {
-        if (currentYear < scenario.baseYear) setCurrentYear(scenario.baseYear);
-    }, [scenario.baseYear]);
+        if (currentYear < scenario.baseYear) {
+            setTimeout(() => setCurrentYear(scenario.baseYear), 0);
+        }
+    }, [scenario.baseYear, currentYear]);
 
     // Close overlay when switching modes
+    // Close overlay when switching modes
     useEffect(() => {
-        setSelectedState(null);
+        setTimeout(() => setSelectedState(null), 0);
     }, [scenario.reelectionMode]);
 
     // Handle Map Interaction based on Mode
@@ -186,6 +192,14 @@ export default function Home() {
             setSelectedState(state);
         }
     };
+
+    // Mobile detection
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+    useEffect(() => {
+        const handleResize = () => setIsMobile(window.innerWidth < 768);
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
 
     return (
         <div className="min-h-screen bg-slate-50 text-slate-900 font-sans pb-20 relative">
@@ -264,7 +278,7 @@ export default function Home() {
                                             {currentYearResult.isSyncYear ? t('genElectionYear') : t('offCycleYear')}
                                         </span>
                                     </div>
-                                    <div className="p-2 flex-1 relative min-h-[400px]">
+                                    <div className="p-2 flex-1 relative min-h-[300px] md:min-h-[400px]">
                                         <IndiaMapSVG
                                             year={currentYear}
                                             baseYear={scenario.baseYear}
@@ -349,17 +363,18 @@ export default function Home() {
             </div>
 
 
-            {/* SETTINGS FLOATING PANEL (Draggable) */}
+            {/* SETTINGS FLOATING PANEL (Draggable on Desktop, Fixed on Mobile) */}
             {
                 isSettingsOpen && (
                     <div
-                        className="fixed z-[100] w-80 max-h-[80vh] bg-white/95 backdrop-blur-md shadow-2xl border border-slate-200 flex flex-col animate-in fade-in zoom-in-95 duration-200"
-                        style={{ left: panelPos.x, top: panelPos.y }}
+                        className={`fixed z-[100] bg-white/95 backdrop-blur-md shadow-2xl border border-slate-200 flex flex-col animate-in fade-in zoom-in-95 duration-200
+                        ${isMobile ? 'inset-0 m-auto w-[90vw] h-fit max-h-[70vh] rounded-2xl' : 'w-80 max-h-[80vh] rounded-xl'}`}
+                        style={isMobile ? {} : { left: panelPos.x, top: panelPos.y }}
                     >
                         {/* Draggable Header */}
                         <div
-                            onMouseDown={handleDragStart}
-                            className="p-3 border-b border-slate-200 flex justify-between items-center bg-slate-100/50 cursor-move select-none"
+                            onMouseDown={!isMobile ? handleDragStart : undefined}
+                            className={`p-3 border-b border-slate-200 flex justify-between items-center bg-slate-100/50 select-none ${!isMobile ? 'cursor-move' : ''}`}
                         >
                             <h3 className="font-bold text-slate-800 uppercase tracking-widest text-xs flex items-center gap-2">
                                 <Database size={12} className="text-indigo-600" /> Live Calibration

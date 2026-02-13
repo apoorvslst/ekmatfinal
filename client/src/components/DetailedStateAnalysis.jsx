@@ -1,6 +1,8 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, Legend, Cell, PieChart, Pie } from 'recharts';
 import { Calculator, Users, Shield, Briefcase, TrendingUp, AlertTriangle, Cpu, FileText, Landmark, Truck, Download, Zap, MapPin, Scale } from 'lucide-react';
+
+import { HISTORICAL_DATA } from '../lib/historicalData';
 
 // --- 1. CALIBRATED UNIT COSTS (2024 Baseline in ₹) ---
 // Derived from User's CSV (Assam 2024 & Rajasthan 2023)
@@ -14,172 +16,7 @@ const BASE_UNIT_COSTS = {
     EVM_LOGISTICS_PER_SET: 5600 // ~20.2 Cr for 36k Sets -> 5.6k/Set
 };
 
-/**
- * 2. MOCK DATA GENERATION (The "Ground Truth" Matrix)
- * Contains 10 Edge Cases + Standard States
- */
-const generateMockData = () => {
-    const data = [];
-
-    // STATE PROFILES (The "DNA" of the Election)
-    // Density: Voters per PS.
-    // Security Level: Determines CAPF deployment intensity.
-    const stateProfile = {
-        // 1. CRITICAL LWE (Left Wing Extremism)
-        'Chhattisgarh': { baseVoters: 2.05, growth: 0.019, density: 850, security: 'Critical' },
-        'Jharkhand': { baseVoters: 2.54, growth: 0.021, density: 900, security: 'Critical' },
-
-        // 2. MASSIVE SCALE
-        'Uttar Pradesh': { baseVoters: 15.34, growth: 0.022, density: 950, security: 'High' },
-
-        // 3. TERRAIN HEAVY (Hills/Rivers)
-        'Assam': { baseVoters: 2.45, growth: 0.018, density: 850, security: 'High' },
-        'Uttarakhand': { baseVoters: 0.82, growth: 0.014, density: 800, security: 'Med' },
-
-        // 4. METRO / HIGH DENSITY
-        'Delhi': { baseVoters: 1.50, growth: 0.028, density: 1200, security: 'Med' },
-
-        // 5. PEACEFUL / EFFICIENT
-        'Kerala': { baseVoters: 2.74, growth: 0.008, density: 1100, security: 'Low' },
-
-        // 6. DESERT / LOW DENSITY
-        'Rajasthan': { baseVoters: 5.40, growth: 0.020, density: 1000, security: 'Med' },
-
-        // 7. BORDER STATE
-        'Punjab': { baseVoters: 2.14, growth: 0.010, density: 900, security: 'High' },
-
-        // 8. VIOLENCE PRONE
-        'West Bengal': { baseVoters: 7.52, growth: 0.012, density: 850, security: 'Critical' },
-
-        // Standard States
-        'Maharashtra': { baseVoters: 9.70, growth: 0.015, density: 900, security: 'High' },
-        'Bihar': { baseVoters: 7.64, growth: 0.025, density: 1000, security: 'Very High' },
-        'Tamil Nadu': { baseVoters: 6.20, growth: 0.010, density: 1050, security: 'Low' },
-        'Madhya Pradesh': { baseVoters: 5.60, growth: 0.018, density: 950, security: 'High' },
-        'Karnataka': { baseVoters: 5.30, growth: 0.015, density: 1000, security: 'Med' },
-        'Gujarat': { baseVoters: 4.90, growth: 0.016, density: 1100, security: 'Med' },
-        'Andhra Pradesh': { baseVoters: 4.07, growth: 0.014, density: 980, security: 'High' },
-        'Telangana': { baseVoters: 3.26, growth: 0.018, density: 950, security: 'High' },
-        'Odisha': { baseVoters: 3.32, growth: 0.013, density: 950, security: 'High' },
-        'Haryana': { baseVoters: 1.95, growth: 0.015, density: 1000, security: 'Med' },
-    };
-
-    const createRow = (state, year, votersCr) => {
-        const profile = stateProfile[state];
-        const voters = votersCr * 10000000;
-
-        // 1. Polling Stations (PS) - Conservative 1000 voters per booth
-        const psCount = Math.floor(voters / 1000);
-
-        // 2. Security Logic (Refined Per-Booth Model)
-        // Ratio of Critical Booths based on State Profile
-        let criticalRatio;
-        switch (profile.security) {
-            case 'Critical': criticalRatio = 0.50; break;
-            case 'Very High': criticalRatio = 0.40; break;
-            case 'High': criticalRatio = 0.30; break;
-            case 'Med': criticalRatio = 0.15; break;
-            case 'Low': criticalRatio = 0.05; break;
-            default: criticalRatio = 0.20;
-        }
-
-        // Personnel Calc:
-        // Critical Booth: 8 Pax (1 Section)
-        // Normal Booth: 2 Pax (1 Constable + 1 HG)
-        const criticalBooths = Math.floor(psCount * criticalRatio);
-        const normalBooths = psCount - criticalBooths;
-
-        const forceCritical = criticalBooths * 6;
-        const forceNormal = normalBooths * 2;
-
-        // Convert back to "Coys" equivalent for legacy display/budgeting (1 Coy = 100 pax)
-        // This is an abstraction for costing.
-        const totalPax = forceCritical + forceNormal;
-        const capfCoys = Math.floor(totalPax / 100);
-
-        // State Police: We can assume roughly 40-50% of this total force comes from State Police
-        // But for budgeting, let's stick to the separation.
-        // Let's say Total Pax is the requirement. 
-        // Allocation: 50% CAPF, 50% State Police? 
-        // Or simpler: The "capfCoys" calculated above is the TOTAL Security Force in Coy-equivalents.
-        // Let's split it for costs.
-        const statePolice = Math.floor(totalPax * 0.6); // 60% State Police (Constables/HG)
-        const centralForces = Math.floor(totalPax * 0.4); // 40% Central
-
-        // Recalculate Coys for CAPF budget specifically
-        const actualCapfCoys = Math.floor(centralForces / 100);
-
-        // 3. Staff Logic
-        const classAB = Math.floor(psCount * 0.034); // ~1 per 30 PS (Sector Magistrates)
-        const classC = Math.floor(psCount * 5.0);    // 5 per PS (Polling Party)
-        const classD = Math.floor(psCount * 2.0);    // 2 per PS (Helpers)
-        const evmSets = Math.floor(psCount * 1.25);  // 125% (25% Reserve)
-
-        // 4. Financials (Inflation Adjusted)
-        const inflationFactor = Math.pow(1.055, year - 2024);
-
-        const costs = {
-            infra: (psCount * BASE_UNIT_COSTS.INFRA_PER_PS * inflationFactor) / 10000000,
-            capf: (actualCapfCoys * BASE_UNIT_COSTS.CAPF_PER_COY * inflationFactor) / 10000000,
-            police: (statePolice * BASE_UNIT_COSTS.POLICE_PER_HEAD * inflationFactor) / 10000000,
-            ab: (classAB * BASE_UNIT_COSTS.CLASS_AB_PER_HEAD * inflationFactor) / 10000000,
-            c: (classC * BASE_UNIT_COSTS.CLASS_C_PER_HEAD * inflationFactor) / 10000000,
-            d: (classD * BASE_UNIT_COSTS.CLASS_D_PER_HEAD * inflationFactor) / 10000000,
-            evm: (evmSets * BASE_UNIT_COSTS.EVM_LOGISTICS_PER_SET * inflationFactor) / 10000000,
-        };
-
-        // Bifurcation per User Request
-        const totalSecurity = costs.capf + costs.police;
-        const totalHRAdmin = costs.ab + costs.c + costs.d; // Purely HR
-        const totalLogistics = costs.infra + costs.evm;    // Infra + EVM
-        const grandTotal = totalSecurity + totalHRAdmin + totalLogistics;
-
-        // Total Human Force (For CSV Display)
-        const totalForce = (capfCoys * 100) + statePolice + classAB + classC + classD;
-        const forceString = `~${(totalForce / 100000).toFixed(1)} Lakh`;
-
-        return {
-            State: state,
-            Year: year,
-            "Voters (Cr)": votersCr.toFixed(2),
-            "Poll Stns (PS)": psCount,
-            "CAPF (Coys)": actualCapfCoys,
-            "State Police": statePolice,
-            "Class A/B (Officers)": classAB,
-            "Class C (Staff)": classC,
-            "Class D (Support)": classD,
-            "EVM Sets (Allocated)": evmSets,
-            "PS Infra Budget (₹ Cr)": costs.infra.toFixed(2),
-            "CAPF Budget (₹ Cr)": costs.capf.toFixed(2),
-            "Police Budget (₹ Cr)": costs.police.toFixed(2),
-            "Cl-A/B Budget (₹ Cr)": costs.ab.toFixed(2),
-            "Cl-C Budget (₹ Cr)": costs.c.toFixed(2),
-            "Cl-D Budget (₹ Cr)": costs.d.toFixed(2),
-            "EVM/ Logist. Cost (₹ Cr)": costs.evm.toFixed(2),
-            "Total Security Cost (₹ Cr)": totalSecurity.toFixed(2),
-            "Total HR Admin Cost (₹ Cr)": totalHRAdmin.toFixed(2),
-            "Total Logistics Cost (₹ Cr)": totalLogistics.toFixed(2),
-            "Grand Total Budget (₹ Cr)": grandTotal.toFixed(2),
-            "Cost Per Voter (₹)": ((grandTotal * 10000000) / voters).toFixed(0),
-            "Grand Total Budget (₹ Cr)": grandTotal.toFixed(2),
-            "Cost Per Voter (₹)": ((grandTotal * 10000000) / voters).toFixed(0),
-            "Total Human Force": `~${(centralForces / 100000).toFixed(2)} L (Central)`,
-            "_rawTotalForce": centralForces
-        };
-    };
-
-    Object.keys(stateProfile).forEach(state => {
-        let v = stateProfile[state].baseVoters;
-        for (let year = 2024; year >= 1974; year -= 5) {
-            data.push(createRow(state, year, v));
-            v = v / Math.pow(1 + stateProfile[state].growth, 5);
-        }
-    });
-
-    return data;
-};
-
-const historicalData = generateMockData();
+const historicalData = HISTORICAL_DATA;
 
 // --- 3. HYBRID PREDICTION ENGINE ---
 // Uses Weighted Trend Regression to simulate XGBoost
@@ -285,7 +122,7 @@ export default function DetailedStateAnalysis() {
 
     useEffect(() => {
         const data = runHybridPrediction(selectedState, targetYear, inflation, popGrowth, crisisFactor);
-        setResult(data);
+        setTimeout(() => setResult(data), 0);
     }, [selectedState, targetYear, inflation, popGrowth, crisisFactor]);
 
     const handleExport = () => {
@@ -533,6 +370,7 @@ export default function DetailedStateAnalysis() {
 
 // --- SUB-COMPONENTS ---
 
+// eslint-disable-next-line react/prop-types, no-unused-vars
 const MetricCard = ({ label, value, icon: Icon, color }) => {
     const colorClasses = {
         blue: "bg-blue-50 text-blue-600 border-blue-100",

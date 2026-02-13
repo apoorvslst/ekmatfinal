@@ -1,0 +1,134 @@
+﻿
+> client@0.0.0 build
+> vite build
+
+[36mvite v7.3.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+[32mΓ£ô[39m 3009 modules transformed.
+node.exe : 
+[31mΓ£ù[39m Build 
+failed in 4.66s
+At line:1 char:1
++ & "C:\Program Files
+\nodejs/node.exe" "C:
+\Users\apoor\AppData\
+Roaming\ ...
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~
+    + CategoryInfo   
+           : 
+NotSpecifi    ed: 
+([31mΓ£ù[39m     
+Build failed in 4    
+.66s:String) [], R   
+ emoteException
+    + 
+FullyQualifiedEr    
+rorId : NativeComm   
+ andError
+ 
+[31merror during 
+build:
+[31msrc/pages/Impact
+Analysis.jsx (23:4): 
+"Road" is not 
+exported by "node_mod
+ules/lucide-react/dis
+t/esm/lucide-react.js
+", imported by "src/p
+ages/ImpactAnalysis.j
+sx".[31m
+file: [36mC:/Users/a
+poor/OneDrive/Desktop
+/h4dtop30/h4final/cli
+ent/src/pages/ImpactA
+nalysis.jsx:23:4[31m
+[33m
+21:     ChevronDown,
+22:     ChevronUp,
+23:     Road,
+        ^
+24:     ShoppingBag,
+25:     Droplets,
+[31m
+    at 
+getRollupError (file:
+///C:/Users/apoor/One
+Drive/Desktop/h4dtop3
+0/h4final/client/node
+_modules/rollup/dist/
+es/shared/parseAst.js
+:401:41)
+    at error (file://
+/C:/Users/apoor/OneDr
+ive/Desktop/h4dtop30/
+h4final/client/node_m
+odules/rollup/dist/es
+/shared/parseAst.js:3
+97:42)
+    at Module.error (
+file:///C:/Users/apoo
+r/OneDrive/Desktop/h4
+dtop30/h4final/client
+/node_modules/rollup/
+dist/es/shared/node-e
+ntry.js:17022:16)
+    at 
+Module.traceVariable 
+(file:///C:/Users/apo
+or/OneDrive/Desktop/h
+4dtop30/h4final/clien
+t/node_modules/rollup
+/dist/es/shared/node-
+entry.js:17478:29)
+    at ModuleScope.fi
+ndVariable (file:///C
+:/Users/apoor/OneDriv
+e/Desktop/h4dtop30/h4
+final/client/node_mod
+ules/rollup/dist/es/s
+hared/node-entry.js:1
+5141:39)
+    at FunctionScope.
+findVariable (file://
+/C:/Users/apoor/OneDr
+ive/Desktop/h4dtop30/
+h4final/client/node_m
+odules/rollup/dist/es
+/shared/node-entry.js
+:5688:38)
+    at FunctionBodySc
+ope.findVariable (fil
+e:///C:/Users/apoor/O
+neDrive/Desktop/h4dto
+p30/h4final/client/no
+de_modules/rollup/dis
+t/es/shared/node-entr
+y.js:5688:38)
+    at 
+Identifier.bind (file
+:///C:/Users/apoor/On
+eDrive/Desktop/h4dtop
+30/h4final/client/nod
+e_modules/rollup/dist
+/es/shared/node-entry
+.js:5462:40)
+    at 
+CallExpression.bind (
+file:///C:/Users/apoo
+r/OneDrive/Desktop/h4
+dtop30/h4final/client
+/node_modules/rollup/
+dist/es/shared/node-e
+ntry.js:2825:28)
+    at 
+CallExpression.bind (
+file:///C:/Users/apoo
+r/OneDrive/Desktop/h4
+dtop30/h4final/client
+/node_modules/rollup/
+dist/es/shared/node-e
+ntry.js:12172:15)[39
+m

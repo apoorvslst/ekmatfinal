@@ -90,7 +90,7 @@ export const translations = {
         footerDisclaimerLong: "This tool is a simulation for educational and analytical purposes only. Estimates regarding costs, security deployment, and election cycles are based on publicly available data and probabilistic modeling. Not an official government tool.",
 
         // Metrics Cards
-        metricGovDays: "Governance Days",
+        metricGovDays: "Governance Days (MCC)",
         metricSavings: "Est. Savings",
         metricSecurity: "Total Security",
         metricEVMs: "EVM Units",
@@ -102,6 +102,22 @@ export const translations = {
         unitUnits: "Active Units",
         unitOfficials: "Civil Officials",
         unitStates: "States / UTs",
+
+        // Expected Impact / Lost Opportunity
+        expectedImpactTitle: "What work u could have done?",
+        expectedImpactDesc: "Governance days lost to MCC are days when the administration is frozen. These resources could have been utilized for:",
+        impactHighways: "{value} km of 4-lane National Highways",
+        impactHospitals: "{value} new 500-bed AIIMS-like Hospitals",
+        impactRailway: "{value} km of Railway Track (DFC Norms)",
+        impactHousing: "{value} PM Awas Yojana Housing Units",
+        impactRuralRoads: "{value} km of PMGSY Rural Roads",
+        impactWaterTap: "{value} Jal Jeevan Mission Tap Connections",
+        impactHealthCards: "{value} Ayushman Bharat Health Cards",
+        impactSchools: "{value} PM SHRI School Upgrades",
+        impactPHCs: "{value} New Primary Health Centres (PHCs)",
+        showMore: "Show More",
+        showLess: "Show Less",
+        impactGovDaysBacking: "Based on Kovind Committee Report (2024)",
 
         // Footer
         brandDesc: "Empowering democracy through data-driven simulations.",
@@ -206,7 +222,7 @@ export const translations = {
         footerDisclaimerLong: "यह उपकरण केवल शैक्षिक और विश्लेषणात्मक उद्देश्यों के लिए एक सिमुलेशन है। लागत, सुरक्षा तैनाती और चुनाव चक्रों के अनुमान सार्वजनिक रूप से उपलब्ध डेटा और संभाव्य मॉडलिंग पर आधारित हैं। यह कोई आधिकारिक सरकारी उपकरण नहीं है।",
 
         // Metrics Cards
-        metricGovDays: "शासन दिवस",
+        metricGovDays: "शासन दिवस (MCC)",
         metricSavings: "अनुमानित बचत",
         metricSecurity: "कुल सुरक्षा",
         metricEVMs: "EVM इकाइयाँ",
@@ -218,6 +234,22 @@ export const translations = {
         unitUnits: "सक्रिय इकाइयाँ",
         unitOfficials: "नागरिक अधिकारी",
         unitStates: "राज्य / केंद्र शासित प्रदेश",
+
+        // Expected Impact / Lost Opportunity
+        expectedImpactTitle: "क्या काम किया जा सकता था?",
+        expectedImpactDesc: "MCC के कारण खोए हुए शासन दिवस वे दिन हैं जब प्रशासन ठप रहता है। इन संसाधनों का उपयोग किया जा सकता था:",
+        impactHighways: "{value} किमी 4-लेन राष्ट्रीय राजमार्ग",
+        impactHospitals: "{value} नए 500-बेड वाले AIIMS जैसे अस्पताल",
+        impactRailway: "{value} किमी रेलवे ट्रैक (DFC मानक)",
+        impactHousing: "{value} पीएम आवास योजना आवास इकाइयाँ",
+        impactRuralRoads: "{value} किमी पीएमजीएसवाई ग्रामीण सड़कें",
+        impactWaterTap: "{value} जल जीवन मिशन नल कनेक्शन",
+        impactHealthCards: "{value} आयुष्मान भारत स्वास्थ्य कार्ड",
+        impactSchools: "{value} पीएम श्री स्कूल अपग्रेड",
+        impactPHCs: "{value} नए प्राथमिक स्वास्थ्य केंद्र (PHCs)",
+        showMore: "और देखें",
+        showLess: "कम देखें",
+        impactGovDaysBacking: "कोविंद समिति रिपोर्ट (2024) पर आधारित",
 
         // Footer
         brandDesc: "डेटा-संचालित सिमुलेशन के माध्यम से लोकतंत्र को सशक्त बनाना।",

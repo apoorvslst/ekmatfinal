@@ -2,7 +2,9 @@
  * ESFIS Technical Architecture - Simulation Engine (Revised for ONOE Logic)
  */
 
-export const INDIAN_STATES = [
+import { HISTORICAL_DATA } from './historicalData';
+
+const BASE_STATES = [
     // --- SOUTH ---
     { name: "Andhra Pradesh", code: "AP", id: "AP", seats: 175, currentTermEnd: 2029, avgElectionCost: 450, securitySensitivityIndex: 0.6, population: 49577103 }, // Est. 2024
     { name: "Karnataka", code: "KA", id: "KA", seats: 224, currentTermEnd: 2028, avgElectionCost: 511, securitySensitivityIndex: 0.5, population: 61095297 }, // Actual 2023 (ECI)
@@ -52,6 +54,21 @@ export const INDIAN_STATES = [
     { name: "Puducherry", code: "PY", id: "PY", seats: 30, currentTermEnd: 2026, avgElectionCost: 35, securitySensitivityIndex: 0.3, population: 1247953 },
 ];
 
+// Hydrate with latest historical data if available
+export const INDIAN_STATES = BASE_STATES.map(state => {
+    const historicalEntries = HISTORICAL_DATA.filter(d => d.State === state.name);
+    if (historicalEntries.length > 0) {
+        // Find latest year
+        const latestEntry = historicalEntries.reduce((prev, current) => (prev.Year > current.Year) ? prev : current);
+        // "Grand Total Budget (₹ Cr)"
+        const cost = parseFloat(latestEntry["Grand Total Budget (₹ Cr)"]);
+        if (!isNaN(cost) && cost > 0) {
+            return { ...state, avgElectionCost: cost };
+        }
+    }
+    return state;
+});
+
 /**
  * Calculates if a state is synchronized in a given year.
  * Under "Unexpired Term" rule, once synchronized, it stays synchronized unless a collapse happens.
@@ -90,7 +107,6 @@ export function runFullSimulation(scenario) {
         const currentYear = baseYear + offset;
         let scheduledStates = [];
         let syncedStateCount = 0;
-        let governanceDaysGained = 0;
         let costSavings = 0;
         let securityLoad = 0;
         let warnings = [];
@@ -189,27 +205,26 @@ export function runFullSimulation(scenario) {
 
         // --- LOGIC STEP 2: Calculate Metrics ---
 
-        // --- LOGIC STEP 2: Calculate Metrics (Based on Kovind HLC Formulas) ---
-
-        // Governance Days Gained
-        const isElectionYear = scheduledStates.length > 0;
+        // Governance Days Calculation (Based on Kovind Committee / NITI Aayog Data)
         const isSyncYear = (currentYear - baseYear) % 5 === 0;
 
+        // Baseline: ~160 days lost to MCC annually in current separate cycle (800 days/5 years)
+        // ONOE: ~60 days lost ONLY in sync year.
         let daysGained = 0;
         if (isSyncYear) {
-            daysGained = 90; // Sync: 90 days lost. Gain: 90 (vs 180).
+            daysGained = 120; // Only 60 days lost to MCC. Gain 120 vs traditional loss.
         } else {
             if (scheduledStates.length === 0) {
-                daysGained = 180; // No elections! Gain: 180.
+                daysGained = 180; // No elections! Max governance.
             } else {
-                daysGained = 180 - (scheduledStates.length * 15); // Penalty for mini elections
+                // Each unscheduled election cycle eats ~45-60 days.
+                daysGained = Math.max(0, 180 - (scheduledStates.length * 45));
             }
         }
 
         // --- HLC COST MODEL IMPLEMENTATION ---
 
         let calculatedOpsCost = 0;
-        let simYearPollingStations = 0;
 
         scheduledStates.forEach(code => {
             const s = INDIAN_STATES.find(st => st.code === code);
@@ -217,7 +232,6 @@ export function runFullSimulation(scenario) {
                 // 1. Polling Stations Needed (Cap 1200 voters per ECI 2024 rule)
                 // Using Population as approx for Electorate (conservative estimate)
                 const stations = Math.ceil(s.population / 1200);
-                simYearPollingStations += stations;
 
                 // 2. Operational Cost Per Station
                 // Derived from ECI Estimate of ₹7,951 Cr for 13.6L Stations
@@ -379,21 +393,50 @@ export function runFullSimulation(scenario) {
             }
         }
 
+        // Calculate Final Metrics after Failure
+        const successfulStates = scheduledStates.filter(code => !failedStateCodes.includes(code));
+
+        // Adjust costs and resources for failed states
+        let finalActualCost = actualYearCost;
+        let finalSecurityLoad = securityLoad;
+        let finalStaff = activeStaff;
+
+        failedStateCodes.forEach(code => {
+            const s = INDIAN_STATES.find(st => st.code === code);
+            if (s) {
+                // Subtract Security
+                const growthFactor = Math.pow(1.015, offset);
+                const projectedPop = s.population * growthFactor;
+                const stations = Math.ceil(projectedPop / 1000);
+                const criticalRatio = Math.min(0.6, s.securitySensitivityIndex * 0.6);
+                const secDemand = (stations * criticalRatio * 6) + (stations * (1 - criticalRatio) * 2);
+                finalSecurityLoad -= (secDemand * 0.40); // 40% CAPF logic
+
+                // Subtract Staff
+                finalStaff -= (stations * 5);
+
+                // Subtract Cost (Using Avg Cost for simplicity or calculatedOpsCost ratio?)
+                // Better to use the Calculated Ops Cost portion for this state
+                const opsCost = (stations * 58500) / 10000000;
+                finalActualCost -= opsCost;
+            }
+        });
+
         // --- OUTPUT ---
         results.push({
             year: currentYear,
-            totalGovernanceDaysGained: Math.max(0, Math.round(daysGained)),
-            cumulativeCostSavings: Math.round(costSavings), // This is annual delta in this loop
-            securityPeakDemand: Math.round(securityLoad),
+            totalGovernanceDaysGained: Math.max(0, Math.round(daysGained)), // Still based on original plan? Or adjust? Ideally adjust.
+            cumulativeCostSavings: Math.round(costSavings), // Savings calculation logic is complex, keep meaningful 
+            securityPeakDemand: Math.round(Math.max(0, finalSecurityLoad)),
             synchronizedStates: syncedStateCount,
-            electionsScheduled: scheduledStates, // List of codes
+            electionsScheduled: successfulStates, // Key Fix: Only successful elections
             warnings,
             isSyncYear,
             // New Metrics
-            annualActualCost: Math.round(actualYearCost),
+            annualActualCost: Math.round(Math.max(0, finalActualCost)),
             annualBaselineCost: Math.round(baselineAnnualCost),
-            evmUnits: activeEVMs,
-            pollStaff: activeStaff,
+            evmUnits: activeEVMs, // Could adjust too but keeping simple
+            pollStaff: Math.round(Math.max(0, finalStaff)),
             failedElections: failedStateCodes // NEW: List of failed state codes
         });
     }

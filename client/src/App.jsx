@@ -1,8 +1,8 @@
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import Home from './pages/Home';
 import LandingPage from './pages/Landing';
 import ImpactAnalysis from './pages/ImpactAnalysis';
-import SimulationLogic from './pages/SimulationLogic'; /* Import New Page */
+import SimulationLogic from './pages/SimulationLogic';
 import DemoSection from './components/DemoSection';
 import ScrollReveal from './components/ScrollReveal';
 import Footer from './components/Footer';
@@ -47,7 +47,6 @@ function App() {
             <Footer onNavigate={setView} />
           </>
         )}
-
       </div>
     </LanguageProvider>
   );

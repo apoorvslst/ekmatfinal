@@ -1,5 +1,5 @@
 
-import React, { useRef } from 'react';
+import React from 'react';
 import InteractiveMap from '../components/InteractiveMap';
 import { ArrowRight, Activity, TrendingUp, Landmark as VoteIcon } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -64,7 +64,7 @@ export default function LandingPage({ onStart, onImpact }) {
                         </button>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-8 border-t border-slate-200">
                         <div>
                             <div className="text-3xl font-bold text-slate-900">₹15k Cr</div>
                             <div className="text-sm text-slate-500">{t('stat1Label')}</div>

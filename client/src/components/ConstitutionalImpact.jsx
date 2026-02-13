@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { BookOpen, Scale, AlertTriangle, Gavel, FileText, CheckCircle2, ChevronRight, Info } from 'lucide-react';
+import { BookOpen, Scale, AlertTriangle, Gavel, FileText, CheckCircle2, ChevronRight, Info, Clock, ArrowDown } from 'lucide-react';
 
 const AmendmentSection = ({ number, title, content, children }) => {
     return (
@@ -32,6 +32,73 @@ const KeyConcept = ({ title, description }) => (
     </div>
 );
 
+const AmendmentTracker = () => {
+    const steps = [
+        { id: 1, title: "HLC Report Submission", status: "completed", date: "Mar 2024", desc: "Kovind Panel submits comprehensive report." },
+        { id: 2, title: "Cabinet Approval", status: "pending", date: "Exp. Late 2024", desc: "Union Cabinet approves the Bill." },
+        { id: 3, title: "Introduction in Parliament", status: "pending", date: "Winter Session", desc: "Bill introduced in Lok Sabha/Rajya Sabha." },
+        { id: 4, title: "Special Majority Vote", status: "pending", date: "2025", desc: "Requires 2/3rd present & voting + >50% total strength." },
+        { id: 5, title: "Presidential Notification", status: "pending", date: "2025-26", desc: "President notifies 'Appointed Date' (Art 82A)." },
+        { id: 6, title: "State Ratification", status: "pending", date: "2026", desc: "Ratification by >50% states (Only for Ch. II changes)." }
+    ];
+
+    return (
+        <div className="bg-slate-50 border border-slate-200 p-6 rounded-xl">
+            <h3 className="text-sm font-bold text-slate-700 uppercase tracking-widest mb-6 flex items-center gap-2">
+                <Clock size={16} /> Implementation Roadmap
+            </h3>
+            <div className="relative border-l-2 border-indigo-200 ml-3 space-y-8 pl-6 pb-2">
+                {steps.map((step) => (
+                    <div key={step.id} className="relative">
+                        <div className={`absolute -left-[31px] bg-white border-2 w-6 h-6 rounded-full flex items-center justify-center ${step.status === 'completed' ? 'border-emerald-500 text-emerald-500' : 'border-indigo-200 text-slate-300'}`}>
+                            {step.status === 'completed' ? <CheckCircle2 size={12} fill="currentColor" className="text-white" /> : <div className="w-2 h-2 rounded-full bg-indigo-200"></div>}
+                        </div>
+                        <div>
+                            <div className="flex justify-between items-start">
+                                <h4 className={`text-sm font-bold ${step.status === 'completed' ? 'text-emerald-700' : 'text-slate-800'}`}>{step.title}</h4>
+                                <span className="text-[10px] font-bold bg-white border border-slate-200 px-2 py-0.5 rounded text-slate-500">{step.date}</span>
+                            </div>
+                            <p className="text-xs text-slate-500 mt-1">{step.desc}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
+const LegislativeFlow = () => {
+    return (
+        <div className="bg-slate-900 text-white p-6 rounded-xl">
+            <h3 className="text-sm font-bold text-indigo-300 uppercase tracking-widest mb-6">Legislative Mechanism</h3>
+            <div className="flex flex-col items-center gap-4 text-center">
+                <div className="border border-indigo-500/50 bg-indigo-500/10 p-3 rounded w-full">
+                    <div className="text-xs font-bold text-indigo-300 uppercase mb-1">Step 1</div>
+                    <div className="font-serif">Constitution Amendment Bill</div>
+                </div>
+                <ArrowDown size={16} className="text-slate-500" />
+                <div className="grid grid-cols-2 gap-4 w-full">
+                    <div className="border border-slate-700 bg-slate-800 p-3 rounded">
+                        <div className="text-[10px] text-slate-400 uppercase">Part I (Art 82A, 83)</div>
+                        <div className="text-xs font-bold mt-1">Parliament Passage only</div>
+                        <div className="text-[10px] text-slate-500 mt-1">(Special Majority)</div>
+                    </div>
+                    <div className="border border-slate-700 bg-slate-800 p-3 rounded">
+                        <div className="text-[10px] text-slate-400 uppercase">Part II (Local Bodies)</div>
+                        <div className="text-xs font-bold mt-1">Parliament + States</div>
+                        <div className="text-[10px] text-slate-500 mt-1">(Ratification Req.)</div>
+                    </div>
+                </div>
+                <ArrowDown size={16} className="text-slate-500" />
+                <div className="border border-emerald-500/30 bg-emerald-500/10 p-3 rounded w-full border-dashed">
+                    <div className="text-xs font-bold text-emerald-400 uppercase mb-1">Outcome</div>
+                    <div className="font-serif">Presidential Notification (Appointed Date)</div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
 export default function ConstitutionalImpact() {
     return (
         <section className="py-12 border-t border-slate-200 bg-white">
@@ -47,6 +114,12 @@ export default function ConstitutionalImpact() {
                         Implementing "One Nation One Election" necessitates fundamental restructuring of India's electoral framework.
                         The High-Level Committee (Kovind Panel) has recommended <strong>15 distinct constitutional amendments</strong>.
                     </p>
+                </div>
+
+                {/* 0. Roadmap & Flow (New Section) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <AmendmentTracker />
+                    <LegislativeFlow />
                 </div>
 
                 {/* 1. Primary Amendments */}

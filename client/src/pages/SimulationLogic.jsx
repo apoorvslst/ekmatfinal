@@ -1,9 +1,7 @@
 import React, { useEffect } from 'react';
 import { Calculator, Users, Shield, TrendingUp, ArrowLeft, BookOpen, Database, DollarSign } from 'lucide-react';
-import { useLanguage } from '../contexts/LanguageContext';
 
 export default function SimulationLogic({ onBack }) {
-    const { t } = useLanguage();
 
     useEffect(() => {
         window.scrollTo(0, 0);
@@ -55,7 +53,7 @@ export default function SimulationLogic({ onBack }) {
                             </thead>
                             <tbody className="divide-y divide-slate-100 text-sm text-slate-700">
                                 <tr>
-                                    <td className="p-4 font-semibold text-indigo-600">Voters (Cr) ($V$)</td>
+                                    <td className="p-4 font-semibold text-indigo-600">Voters (Cr) (V)</td>
                                     <td className="p-4 font-mono bg-slate-50/50">V_prev * (1 + r)^t</td>
                                     <td className="p-4 text-slate-500">
                                         • r (Growth Rate) ≈ 2% (0.02) annually.<br />
@@ -63,7 +61,7 @@ export default function SimulationLogic({ onBack }) {
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td className="p-4 font-semibold text-indigo-600">Polling Stations ($N_{PS}$)</td>
+                                    <td className="p-4 font-semibold text-indigo-600">Polling Stations (N<sub>PS</sub>)</td>
                                     <td className="p-4 font-mono bg-slate-50/50">
                                         Normal: Voters / 1100<br />
                                         Pre-2004: Voters / 900
@@ -74,7 +72,7 @@ export default function SimulationLogic({ onBack }) {
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td className="p-4 font-semibold text-indigo-600">EVM Sets ($N_{EVM}$)</td>
+                                    <td className="p-4 font-semibold text-indigo-600">EVM Sets (N<sub>EVM</sub>)</td>
                                     <td className="p-4 font-mono bg-slate-50/50">N_PS * 1.25</td>
                                     <td className="p-4 text-slate-500">
                                         • Allocation: 100% (Active) + 20% (Sector Reserve) + 5% (Training).

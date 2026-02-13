@@ -149,6 +149,12 @@ export default function InteractiveMap() {
                                 <div className="text-[10px] text-slate-500 uppercase font-bold tracking-wider mb-1">MP Seats (Est)</div>
                                 <div className="font-mono font-bold text-lg text-slate-800">{Math.max(1, Math.round(selectedStateData.seats / 7))}</div>
                             </div>
+
+                            {/* NEW: Next Election Date */}
+                            <div className="bg-amber-50 p-2 col-span-2 border border-amber-100 flex justify-between items-center px-4">
+                                <div className="text-[10px] text-amber-600 uppercase font-bold tracking-wider">Next Assembly Election Due</div>
+                                <div className="font-mono font-bold text-xl text-amber-700">{selectedStateData.currentTermEnd}</div>
+                            </div>
                         </div>
 
                         <button

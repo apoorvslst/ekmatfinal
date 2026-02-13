@@ -2,7 +2,7 @@ import React from 'react';
 import { Github, Database, FileText, Globe, Mail, Shield } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-export default function Footer({ onNavigate }) {
+export default function Footer() {
     const { t } = useLanguage();
 
     return (
